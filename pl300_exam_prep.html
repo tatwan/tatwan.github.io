@@ -216,9 +216,39 @@
     .pl ol.steps { margin:0; padding-left:22px; max-width:72ch; }
     .pl ol.steps li { padding:0 0 10px 6px; }
     .pl ol.steps li::marker { font-weight:600; }
+    /* Final review: jump list, self-test mode, readiness check */
+    .pl .jump { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:18px 28px; margin-top:24px; padding:18px 20px; background:#fff; border:1px solid var(--line); border-radius:4px; }
+    .pl .jump b { display:block; font-size:.82rem; font-weight:600; color:var(--mute); margin-bottom:4px; }
+    .pl .jump button { display:block; width:100%; font:inherit; font-size:.9rem; text-align:left; background:none; border:0; padding:4px 0; color:var(--blue); cursor:pointer; }
+    .pl .jump button:hover { text-decoration:underline; }
+    .pl .revbar { position:sticky; top:46px; z-index:10; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:20px; padding:10px 0; background:var(--bg); border-bottom:1px solid var(--line2); }
+    .pl .revsec { scroll-margin-top:118px; }
+    .pl .revsec > h2 { margin-top:44px; }
+    .pl .revsec > h2 + p { margin:-8px 0 14px; max-width:70ch; }
+    .pl .grouphead { margin:60px 0 -24px; padding-top:12px; border-top:4px solid var(--ink); font:600 .9rem var(--sans); letter-spacing:0; color:var(--mute); }
+    .pl .reveal { font:500 .84rem var(--sans); border:1px dashed var(--line2); background:var(--bg); color:var(--mute); padding:4px 12px; border-radius:3px; cursor:pointer; min-height:32px; }
+    .pl .reveal:hover { border-color:var(--ink); color:var(--ink); }
+    .pl .ready { list-style:none; margin:0; padding:0; }
+    .pl .ready li { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); }
+    .pl .ready li:first-child { border-top:0; }
+    .pl .ready input { width:18px; height:18px; margin-top:3px; flex:none; accent-color:#201f1e; }
+    .pl .ready label { flex:1; cursor:pointer; }
+    @media (max-width:640px) {
+      /* Review tables stack into cards on a phone instead of scrolling sideways */
+      .pl .revsec .tblwrap { padding:4px 16px 8px; }
+      .pl .revsec thead { display:none; }
+      .pl .revsec table, .pl .revsec tbody, .pl .revsec tr, .pl .revsec td { display:block; }
+      .pl .revsec tr { padding:10px 0; border-bottom:1px solid var(--line); }
+      .pl .revsec tr:last-child { border-bottom:0; }
+      .pl .revsec td { padding:2px 0; border:0; white-space:normal !important; }
+      .pl .revsec td:empty { display:none; }
+      .pl .revbar .small { display:none; }
+      .pl .ready li { flex-wrap:wrap; }
+      .pl .ready .btn { margin-left:30px; }
+    }
   </style>
   <!-- LAB:HEAD:START -->
-  <meta name="description" content="Practice for the Microsoft Power BI Data Analyst exam: 140 questions in the real exam formats with an explanation behind every answer, timed simulations, a study guide for every skill on the outline, weak-area tracking and a final review sheet.">
+  <meta name="description" content="Practice for the Microsoft Power BI Data Analyst exam: 237 questions in the real exam formats, including exhibits, statement tables and two case studies, with an explanation behind every answer, timed simulations, a study guide for every skill on the outline, weak-area tracking and a final review sheet.">
   <meta name="author" content="Tarek Atwan">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://tatwan.github.io/pl300_exam_prep.html">
@@ -227,12 +257,12 @@
   <meta property="og:url" content="https://tatwan.github.io/pl300_exam_prep.html">
   <meta property="og:site_name" content="ML_LAB">
   <meta property="og:title" content="PL-300 Exam Prep — ML_LAB">
-  <meta property="og:description" content="140 practice questions, timed exams, study guide and final review for Power BI PL-300.">
+  <meta property="og:description" content="237 practice questions, timed exams, study guide and final review for Power BI PL-300.">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@tarekatwan">
   <meta name="twitter:title" content="PL-300 Exam Prep — ML_LAB">
-  <meta name="twitter:description" content="140 practice questions, timed exams, study guide and final review for Power BI PL-300.">
+  <meta name="twitter:description" content="237 practice questions, timed exams, study guide and final review for Power BI PL-300.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,7 +276,7 @@
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "PL-300 Exam Prep",
-  "description": "Practice for the Microsoft Power BI Data Analyst exam: 140 questions in the real exam formats with an explanation behind every answer, timed simulations, a study guide for every skill on the outline, weak-area tracking and a final review sheet.",
+  "description": "Practice for the Microsoft Power BI Data Analyst exam: 237 questions in the real exam formats, including exhibits, statement tables and two case studies, with an explanation behind every answer, timed simulations, a study guide for every skill on the outline, weak-area tracking and a final review sheet.",
   "url": "https://tatwan.github.io/pl300_exam_prep.html",
   "learningResourceType": "Exam prep",
   "educationalLevel": "Certification",
@@ -294,13 +324,19 @@
           "Connecting to a shared (published) semantic model creates a live connection: you reuse the existing model and measures instead of rebuilding them.",
           "Data source settings (File > Options and settings) is where you change the source, edit credentials and set privacy levels: Private, Organizational or Public.",
           "Parameters (Manage Parameters) replace hard-coded values such as server or folder path, so you can switch dev, test and prod without editing each query.",
-          "A Power BI Data Source (.pbids) file pre-configures the server, database and connection mode for report authors. A Power BI Template (.pbit) file exports the report layout, queries and model schema without any data."
+          "A Power BI Data Source (.pbids) file pre-configures the server, database and connection mode for report authors. A Power BI Template (.pbit) file exports the report layout, queries and model schema without any data.",
+          "A live connection allows no local tables. 'Make changes to this model' switches to DirectQuery for the semantic model and creates a composite model, so you can add your own tables and measures.",
+          "A dataflow runs Power Query in the service and stores the result, so several semantic models can reuse one definition of a cleaned table.",
+          "Data source settings > Change Source repoints every query that uses a source in one step.",
+          "A file in OneDrive or SharePoint is a cloud source only when you connect by its URL. Connected through a synced C: drive path it is a local file."
         ],
         traps: [
           "A 'Formula.Firewall' error when combining sources is a privacy level problem, not a credentials problem.",
           "If the question says 'minimize development effort' and a certified semantic model already exists, connect to it. Do not rebuild it.",
           "Incremental refresh needs two case-sensitive Date/Time parameters named exactly RangeStart and RangeEnd, plus a query step that filters the date column with them.",
-          "Use .pbids to share a data source connection shortcut; use .pbit to share a report and model skeleton without rows."
+          "Use .pbids to share a data source connection shortcut; use .pbit to share a report and model skeleton without rows.",
+          "Direct Lake needs two things: Delta tables in OneLake and a workspace on a Fabric capacity. It needs no gateway and no import.",
+          "A model that mixes Import and DirectQuery tables, or adds tables to a shared model, is a composite model."
         ] },
       { id: "1.2", name: "Profile and clean the data",
         points: [
@@ -310,12 +346,18 @@
           "Profiling runs on the top 1,000 rows by default. Switch to 'Column profiling based on entire data set' in the status bar.",
           "Replace Values fixes known bad values; Replace Errors swaps error cells for a value such as null; Remove Errors deletes the whole row.",
           "Trim removes leading and trailing spaces, Clean removes non-printable characters, and the Format options fix casing.",
-          "Fill Down copies a value into the null cells below it, which repairs report-style exports."
+          "Fill Down copies a value into the null cells below it, which repairs report-style exports.",
+          "Change Type > Using Locale reads dates and numbers written in another regional format, such as day/month/year text on a US machine.",
+          "Keep Errors and Keep Duplicates filter a query down to the problem rows so you can inspect them before fixing anything.",
+          "Column From Examples infers a transformation from sample results that you type.",
+          "In a custom column, try ... otherwise returns a fallback value when an expression raises an error."
         ],
         traps: [
           "Distinct is not unique. A key column should have distinct count equal to unique count equal to row count.",
           "Remove Errors drops rows. If the requirement says to keep every row, use Replace Errors.",
-          "Most load errors come from a Changed Type step meeting text such as 'N/A' in a number column."
+          "Most load errors come from a Changed Type step meeting text such as 'N/A' in a number column.",
+          "A null is not an error. Replace Errors leaves nulls alone; use Replace Values to turn null into 0.",
+          "'The column X of the table wasn't found' means a step still names a column that was renamed or removed in the source. Fix the step."
         ] },
       { id: "1.3", name: "Transform and load the data",
         points: [
@@ -327,13 +369,21 @@
           "Clear 'Enable load' on staging queries so they are not loaded into the model. Clear 'Include in report refresh' for static data.",
           "Star schema: fact tables hold keys and numeric values at one grain; dimension tables hold one row per entity with descriptive attributes.",
           "Data types matter: Text for codes with leading zeros, Fixed decimal number for currency, Whole number for keys, Date instead of Date/Time when time is not needed.",
-          "Query folding pushes Power Query steps back to the source database as native SQL. Right-click a step and check 'View Native Query' to verify folding is active; it is critical for DirectQuery performance and required for Incremental Refresh."
+          "Query folding pushes Power Query steps back to the source database as native SQL. Right-click a step and check 'View Native Query' to verify folding is active; it is critical for DirectQuery performance and required for Incremental Refresh.",
+          "Fuzzy matching in a merge joins on text that is similar rather than equal. The similarity threshold defaults to 0.8 and can be tuned.",
+          "After a merge, Expand adds the matching rows (and can multiply rows); Aggregate returns one summarized value per row.",
+          "Split Column by Delimiter can split into rows as well as columns, which turns a multi-value cell into one row per value.",
+          "Right Anti keeps rows of the second table with no match. Full Outer keeps every row of both tables.",
+          "The Folder and SharePoint folder connectors combine every file in a folder, including files added later."
         ],
         traps: [
           "A relationship needs a single column on each side. For a composite key, build one combined key column in both tables.",
           "A referenced query breaks if the source query's output columns change. A duplicate does not.",
           "Group By in Power Query reduces rows before load. It is a model-size tool, not only a summary tool.",
-          "'View Native Query' being grayed out means query folding broke. Adding an Index column, buffering or using non-foldable custom M functions forces Power Query to evaluate subsequent steps locally in memory."
+          "'View Native Query' being grayed out means query folding broke. Adding an Index column, buffering or using non-foldable custom M functions forces Power Query to evaluate subsequent steps locally in memory.",
+          "Append matches columns by name, not by position. A column named differently in each query becomes two half-empty columns.",
+          "Query folding stops at the first step that cannot fold. Put filters and column removals before it.",
+          "Set data types after promoting headers, not before."
         ] },
       { id: "2.1", name: "Design and implement a data model",
         points: [
@@ -344,13 +394,20 @@
           "Column properties: Sort by column (month name by month number), Data category (City, Web URL), Default summarization (Don't summarize for years and keys), Format, Hide in report view.",
           "Calculated columns are computed at refresh and stored per row: use them when you need the value on a slicer, axis or filter. Measures are computed at query time: use them for aggregations.",
           "Calculated tables are built with DAX at refresh: date tables (CALENDAR, CALENDARAUTO), role-playing copies, summary tables.",
-          "Numeric range (what-if) parameters generate a table with GENERATESERIES and a SELECTEDVALUE measure so users can test scenarios with a slicer. Field parameters let users dynamically switch which measures or dimensions appear in a visual."
+          "Numeric range (what-if) parameters generate a table with GENERATESERIES and a SELECTEDVALUE measure so users can test scenarios with a slicer. Field parameters let users dynamically switch which measures or dimensions appear in a visual.",
+          "The one side of a relationship needs unique, non-blank keys. If Power BI offers only many-to-many, look for duplicates in the dimension.",
+          "Flatten snowflaked dimensions (Product, Subcategory, Category) into one dimension table in Power Query.",
+          "Two fact tables are related through shared dimensions, never directly to each other.",
+          "A hierarchy lets authors add several drill levels to a visual in one action.",
+          "Assume referential integrity, on a DirectQuery relationship, lets Power BI send INNER JOINs when every row has a match."
         ],
         traps: [
           "If an answer says 'create a measure' but the value must be used in a slicer, it is wrong. You need a column.",
           "Many-to-many and bidirectional relationships are rarely the intended answer when a star schema option exists.",
           "Month names sort alphabetically until you set Sort by column.",
-          "Don't confuse the three parameter types: Power Query parameters switch sources/environments, Numeric range parameters model 'what-if' numbers, and Field parameters swap visual axes or measures."
+          "Don't confuse the three parameter types: Power Query parameters switch sources/environments, Numeric range parameters model 'what-if' numbers, and Field parameters swap visual axes or measures.",
+          "A calculated column is fixed at refresh. It cannot react to a slicer; only a measure can.",
+          "If the date relationship uses an integer key such as 20260315, time intelligence needs Mark as date table."
         ] },
       { id: "2.2", name: "Create model calculations by using DAX",
         points: [
@@ -362,12 +419,22 @@
           "DIVIDE(numerator, denominator, alternate) handles division by zero safely.",
           "Quick measures generate DAX for common patterns (running total, rolling average, year-over-year) without writing it by hand.",
           "Calculation groups apply one calculation (YTD, PY, YoY) to any measure by using SELECTEDMEASURE(), so you avoid writing a variant of every measure.",
-          "RELATED fetches a value from the one side of a relationship into a row on the many side; RELATEDTABLE goes the other way."
+          "RELATED fetches a value from the one side of a relationship into a row on the many side; RELATEDTABLE goes the other way.",
+          "A measure is evaluated separately for every cell, including totals. A total is the measure with fewer filters, not the sum of the rows.",
+          "A calculated column has row context but no filter context: SUM(Sales[Amount]) there returns the grand total on every row. CALCULATE turns the row into a filter (context transition).",
+          "ALLEXCEPT removes all filters on a table except the columns you list: the pattern for percent of category.",
+          "VAR stores a result once and RETURN gives the final expression. Variables make measures faster and easier to read.",
+          "RANKX ranks the current item against the table you pass, so pass ALL or ALLSELECTED of the column.",
+          "SELECTEDVALUE returns the single value in context, or the alternate result when there are none or several.",
+          "DATEADD shifts dates by any interval. TOTALYTD(expr, dates) equals CALCULATE(expr, DATESYTD(dates))."
         ],
         traps: [
           "TOTALYTD takes an optional year-end date as its last argument, for example \"6/30\" for a fiscal year that ends on June 30.",
           "Creating a calculation group turns on 'Discourage implicit measures', so fields dragged onto visuals no longer auto-sum.",
-          "SUM takes a column. If the calculation multiplies two columns row by row, you need SUMX."
+          "SUM takes a column. If the calculation multiplies two columns row by row, you need SUMX.",
+          "RANKX over VALUES of the column on the rows returns 1 everywhere, because each row sees only itself.",
+          "LASTDATE returns the last calendar date even when it has no data. Use LASTNONBLANK when the fact table skips weekends.",
+          "COUNT needs a column. To count rows that meet a condition, use CALCULATE(COUNTROWS(table), condition)."
         ] },
       { id: "2.3", name: "Optimize model performance",
         points: [
@@ -376,12 +443,18 @@
           "Turn off Auto date/time: it creates a hidden date table for every date column.",
           "Reduce granularity: if reports only need monthly totals, aggregate to month before loading.",
           "Performance Analyzer records each visual's time as DAX query, Visual display and Other. A high 'Other' means the visual was waiting for other visuals.",
-          "Copy a visual's query from Performance Analyzer and run it in DAX query view to test and tune measures."
+          "Copy a visual's query from Performance Analyzer and run it in DAX query view to test and tune measures.",
+          "User-defined aggregations (Manage aggregations) answer summary queries from a small Import table and send only detail queries to the DirectQuery fact table.",
+          "Query reduction options add Apply buttons to slicers and filters so that a DirectQuery report sends fewer queries.",
+          "Prefer Power Query or source columns to DAX calculated columns: they compress better and load with the table.",
+          "Repeating an expensive expression in a measure repeats the work. Store it in a variable."
         ],
         traps: [
           "High 'DAX query' time means fix the measure or the model. High 'Visual display' time means simplify the visual.",
           "Fewer visuals per page is a real optimization answer.",
-          "Filtering in the report does not shrink the model; filtering in Power Query does."
+          "Filtering in the report does not shrink the model; filtering in Power Query does.",
+          "A calculated summary table does not shrink a model; the detail rows are still loaded. Group in Power Query instead.",
+          "In a yes/no series about model size, more than one solution can be a Yes."
         ] },
       { id: "3.1", name: "Create reports",
         points: [
@@ -391,12 +464,20 @@
           "Themes change colors and fonts for the whole report. Import a JSON theme file to apply a corporate standard.",
           "Paginated reports (Power BI Report Builder, .rdl) are for pixel-perfect, printable, multi-page output such as invoices and long tables.",
           "Visual calculations are DAX stored on the visual, not in the model. They use functions such as RUNNINGSUM, MOVINGAVERAGE and PREVIOUS and can only see fields on that visual.",
-          "Copilot can create a report page, suggest content for a page, and power the narrative visual that summarizes a page in text."
+          "Copilot can create a report page, suggest content for a page, and power the narrative visual that summarizes a page in text.",
+          "A matrix groups on rows and columns with subtotals and expand or collapse. A table is a flat list.",
+          "Small multiples repeat one chart per category in a grid with shared axes.",
+          "A combo chart (line and clustered column) with a secondary axis shows two measures with different scales.",
+          "A relative date filter or slicer keeps a moving window such as the last 30 days without anyone updating it.",
+          "'Expand all down one level' keeps the parent level; 'Go to the next level' drops it and aggregates across parents.",
+          "The Q&A visual answers typed questions; synonyms improve its results."
         ],
         traps: [
           "Copilot needs the workspace on a paid Fabric or Premium capacity and the tenant setting turned on.",
           "'Print every row across many pages' or 'export to PDF exactly as designed' points to a paginated report.",
-          "A KPI visual needs a trend axis; a gauge does not."
+          "A KPI visual needs a trend axis; a gauge does not.",
+          "A funnel shows stages with drop-off. A waterfall shows steps between two totals. A ribbon shows rank over time.",
+          "Icons, data bars, color scales and Field value are four different conditional formatting styles. Match the style to the wording."
         ] },
       { id: "3.2", name: "Enhance reports for usability and storytelling",
         points: [
@@ -410,12 +491,19 @@
           "Navigation: page navigator and bookmark navigator buttons build themselves from the pages and bookmarks.",
           "Mobile layout view arranges visuals for phones. Personalize visuals lets readers change a visual without editing the report.",
           "Accessibility: alt text, tab order, good contrast, markers on lines, titles on every visual.",
-          "Automatic page refresh works with DirectQuery sources. Change detection needs a Premium or Fabric capacity."
+          "Automatic page refresh works with DirectQuery sources. Change detection needs a Premium or Fabric capacity.",
+          "A bookmark can apply to 'All visuals' or to 'Selected visuals' only. Use Selected visuals to leave everything else as the user left it.",
+          "Drillthrough passes only the drillthrough field unless Keep all filters is on.",
+          "Cross-report drillthrough targets a page in another report in the same workspace or app, and must be turned on in both reports.",
+          "A button with the Drill through action makes drillthrough visible to users who do not right-click.",
+          "Automatic page refresh has two modes: fixed interval, and change detection, which polls a measure and needs a Premium or Fabric capacity."
         ],
         traps: [
           "If slicers reset when users click a bookmark, the bookmark is storing Data.",
           "Export options (summarized, underlying, none) are set in the report's settings.",
-          "Automatic page refresh does nothing for an Import table."
+          "Automatic page refresh does nothing for an Import table.",
+          "Layer order is set in the Selection pane. An image in front of a button blocks the button.",
+          "On shared capacity the minimum automatic page refresh interval is 30 minutes."
         ] },
       { id: "3.3", name: "Identify patterns and trends",
         points: [
@@ -425,12 +513,17 @@
           "Forecasting and anomaly detection work on a line chart with a continuous date axis.",
           "Grouping combines categories into your own groups. Binning splits a numeric or date field into equal ranges.",
           "Clustering ('Automatically find clusters') finds groups of similar points on a scatter chart.",
-          "Copilot can summarize the semantic model so you can see what data is available before building."
+          "Copilot can summarize the semantic model so you can see what data is available before building.",
+          "Reference lines from the Analytics pane (average, median, percentile) recalculate with filters. A constant line does not.",
+          "Key influencers has two tabs: Key influencers ranks single factors; Top segments finds combinations of factors.",
+          "Anomaly detection has a Sensitivity setting. Lower sensitivity marks fewer points."
         ],
         traps: [
           "Analyze insights are not available on DirectQuery or live-connected models.",
           "Groups and bins create a new field in the model; they are not just a visual setting.",
-          "'Which factors influence...' is Key influencers. 'Let users explore down any path' is the Decomposition tree."
+          "'Which factors influence...' is Key influencers. 'Let users explore down any path' is the Decomposition tree.",
+          "Grouping works on any column, including text. Binning needs a number or a date.",
+          "Forecast and anomaly detection disappear if the axis is categorical."
         ] },
       { id: "4.1", name: "Create and manage workspaces and assets",
         points: [
@@ -443,13 +536,22 @@
           "Standard mode gateways serve many users and support DirectQuery. Personal mode is for one person and Import refresh only.",
           "Scheduled refresh: up to 8 times a day on shared capacity (Pro), up to 48 on Premium or Fabric capacity.",
           "Deployment pipelines manage content across Development, Test and Production workspaces. Deployment parameter rules switch database connection strings or server parameters automatically between stages.",
-          "Workspace Lineage view displays upstream data sources and gateways and lets you run downstream impact analysis across workspaces before changing a semantic model."
+          "Workspace Lineage view displays upstream data sources and gateways and lets you run downstream impact analysis across workspaces before changing a semantic model.",
+          "Licensing: Pro to publish and share; every viewer needs Pro unless the workspace is on a Fabric F64 or larger, or Premium, capacity. Premium Per User content can be viewed only by other PPU users.",
+          "My workspace is personal. Collaboration and apps start from a workspace.",
+          "After four consecutive failures the service disables a scheduled refresh. Two months without use pauses it.",
+          "'Pin live page' puts a whole interactive report page on a dashboard. Individually pinned tiles keep the design they had when pinned.",
+          "Incremental refresh is defined in Desktop and applied by the service: the first refresh loads all history, later ones only the recent period.",
+          "After publishing, enter data source credentials in the semantic model settings before scheduled refresh can run."
         ],
         traps: [
           "An alert question that mentions a report page is a trick. Pin the visual to a dashboard first.",
           "Publishing from Desktop creates or overwrites both the report and its semantic model.",
           "A gateway is about network location, not about the type of database.",
-          "Deploying a semantic model in a deployment pipeline does not overwrite target data source credentials when deployment rules are used."
+          "Deploying a semantic model in a deployment pipeline does not overwrite target data source credentials when deployment rules are used.",
+          "A query that merges on-premises and cloud data runs on the gateway, so the cloud source must be reachable through the gateway as well.",
+          "Data alerts are personal: only the person who set one is notified.",
+          "Report visuals can also raise alerts through Fabric Activator, which needs a Fabric capacity. When the options mention only data alerts, the answer is still a dashboard tile."
         ] },
       { id: "4.2", name: "Secure and govern Power BI items",
         points: [
@@ -461,13 +563,22 @@
           "Object-level security (OLS) restricts access to sensitive tables or columns and hides their metadata completely so unauthorized users cannot see those fields in the Fields list. OLS is configured in model roles using Tabular Editor or TMDL.",
           "Build permission on a semantic model lets people create their own reports from it without workspace access.",
           "Item-level sharing: share a single report or dashboard by link or direct access, with optional reshare and Build rights.",
-          "Sensitivity labels come from Microsoft Purview Information Protection and stay with the data when it is exported to Excel, PowerPoint or PDF."
+          "Sensitivity labels come from Microsoft Purview Information Protection and stay with the data when it is exported to Excel, PowerPoint or PDF.",
+          "Semantic model permissions: Read (view), Build (create content, Analyze in Excel), Reshare, Write.",
+          "A user in several RLS roles sees the union of what the roles allow.",
+          "An RLS filter flows only in the direction of the relationship. For a mapping table on the many side, set the relationship to Both and select 'Apply security filter in both directions'.",
+          "Share links come in three kinds: People in your organization, People with existing access, and Specific people.",
+          "New content built on a labeled semantic model inherits its sensitivity label.",
+          "A workspace setting can allow Contributors to update the app."
         ],
         traps: [
           "'RLS is not working for one user' usually means that user has Contributor or higher on the workspace.",
           "Microsoft 365 groups cannot be added to RLS roles. Use security groups.",
           "Hiding a column in Report or Model view is only a cosmetic convenience, not security—users with Build access or Analyze in Excel can still see it. True column protection requires OLS.",
-          "Always pick the least-privileged role that meets the requirement."
+          "Always pick the least-privileged role that meets the requirement.",
+          "USERNAME() returns DOMAIN\\user in Desktop. Use USERPRINCIPALNAME() so the role behaves the same in Desktop and the service.",
+          "Sensitivity labels do not travel with .csv exports.",
+          "Publish to web is public and ignores permissions. For internal content inside SharePoint or Teams, use a secure embed."
         ] }
     ];
 
@@ -490,11 +601,30 @@
           "REPORT REQUIREMENTS. Most analysis is by order date, but two visuals must analyze the same sales amounts by delivery date. Year-over-year comparisons are required. Reports need only daily totals, never the time of day.",
           "SECURITY AND DISTRIBUTION REQUIREMENTS. Regional managers must see only the stores in their own region, and the solution must not need a change when a manager is replaced. About 60 executives need a curated, read-only set of reports. A group of analysts must be able to build their own reports from the central semantic model, but must not be able to change the model or the central reports.",
           "TECHNICAL REQUIREMENTS. The model size must be minimized. The data is refreshed once a night. Development and maintenance effort must be minimized."
+        ] },
+      S3: { kind: "series", title: "Scenario: model size",
+        body: [
+          "An Import semantic model is 900 MB, close to the size limit of its workspace. The largest table, Orders, has 40 columns, of which reports use 12. The model has nine date columns across its tables, and Auto date/time is turned on.",
+          "You need to reduce the size of the model. The results shown in existing reports must not change."
+        ] },
+      S4: { kind: "series", title: "Scenario: ignoring a slicer",
+        body: [
+          "A report page has a Category slicer built on the Product table and a Year slicer built on the Date table. Product and Date are dimension tables related to Sales.",
+          "You need a measure named All Product Sales that returns the sales of all products, whatever is selected in the Category slicer. The measure must still respect the Year slicer."
+        ] },
+      C2: { kind: "case", title: "Case study: Harbourline Freight",
+        body: [
+          "OVERVIEW. Harbourline Freight moves parcels through 40 depots in three countries. A team of four analysts maintains one central semantic model and a set of reports in a workspace on a Fabric capacity.",
+          "EXISTING DATA. A SQL Server database in the company data center holds Shipments (300 million rows, about 400,000 new rows a day), Depots and Customers. Shipments contains ShipDate, DeliveredDate, an OnTime flag, Revenue and Cost. Shipment rows older than 30 days never change. A DepotAccess table lists which users may see which depots: one row per depot and user email address, and a manager can be listed for several depots. Finance keeps monthly depot targets in an Excel workbook in SharePoint Online.",
+          "REFRESH REQUIREMENTS. The model uses Import mode and must hold five years of history. The nightly refresh must finish inside a two-hour window, so only recent data may be reloaded.",
+          "REPORT REQUIREMENTS. Executives must be notified when On-Time %, the share of shipments delivered on time, falls below 90. Analysts want to choose whether the trend charts show Revenue, Cost or Margin. Finance auditors need a shipment statement for each customer that runs to many pages, prints exactly as designed with a header on every page, and exports to PDF.",
+          "SECURITY REQUIREMENTS. Depot managers must see only the depots listed for them in DepotAccess, and the solution must not need a change when managers are added or replaced. Two publishers must be able to publish content and update the workspace app, but must not be able to add or remove workspace users. Always use least privilege."
         ] }
     };
 
     // ── Question bank ──
     // type: single | multi | dropdown | order.  ctx links a question to a shared scenario.
+    // code is an expression with [ A ] blanks to complete; exhibit is a table or result to read.
     const QUESTIONS = [
       // ═════════ 1.1 Get or connect to data ═════════
       { id: 1, skill: "1.1", type: "single",
@@ -1254,86 +1384,944 @@ Change vs Prior = [Sales] - [ B ]( [Sales] )`,
         question: "You plan to rename several measures in a shared semantic model. First, you need to see every report and dashboard across all workspaces that depends on the model, and send a notification to the contacts of those downstream items. Which feature in the Power BI service should you use?",
         options: ["Lineage view and semantic model impact analysis", "Performance Analyzer", "Deployment pipelines", "Test as role on the Security page"],
         correct: 0,
-        explanation: "Switching a workspace to Lineage view shows the upstream data sources and gateways and the downstream reports and dashboards. Selecting Impact analysis on a semantic model lists all affected workspaces and items and lets you notify their contacts." }
+        explanation: "Switching a workspace to Lineage view shows the upstream data sources and gateways and the downstream reports and dashboards. Selecting Impact analysis on a semantic model lists all affected workspaces and items and lets you notify their contacts." },
+
+      // ═════════ Bank expansion (Q141 onward): exhibits, statement tables, DAX reading, second case study ═════════
+      // ── 1.1 Get or connect to data ──
+      { id: 141, skill: "1.1", type: "single",
+        question: "A report in Power BI Desktop uses a live connection to a shared semantic model named Corporate Sales. You need to add a small Excel table of local sales targets to the same report and relate it to the Corporate Sales tables. What should you do?",
+        options: ["Select 'Make changes to this model' to switch to a DirectQuery connection to the semantic model, then import the Excel table", "Rebuild Corporate Sales from its original sources in a new file", "Ask every report reader to open the Excel file alongside the report", "Export Corporate Sales to CSV and import it together with the Excel table"],
+        correct: 0,
+        explanation: "A live connection allows no local tables. Switching to DirectQuery for the Power BI semantic model creates a composite model: the shared model is still reused, and you can add your own imported tables and measures on top. Rebuilding or exporting throws away the single version of the truth." },
+      { id: 142, skill: "1.1", type: "multi",
+        question: "You plan to build a semantic model that uses Direct Lake storage mode. Which two conditions must be met? Each correct answer presents part of the solution.",
+        options: ["The data is stored as Delta tables in OneLake, for example in a Fabric lakehouse or warehouse", "The workspace is assigned to a Microsoft Fabric capacity", "An on-premises data gateway in personal mode is installed", "Every table is first imported with Power Query", "The model contains no measures"],
+        correct: [0, 1],
+        explanation: "Direct Lake reads Delta tables in OneLake directly into memory, and it is a Fabric feature, so the workspace needs a Fabric capacity. No gateway or import copy is involved, and measures work as usual." },
+      { id: 143, skill: "1.1", type: "single",
+        question: "Three semantic models each contain the same 20 Power Query steps that clean the Customer table from a slow source system. You need to define the cleaning logic once, reduce the load on the source, and let all three models reuse the result. What should you create?",
+        options: ["A dataflow in the Power BI service, and connect each model to it", "A .pbids file", "A calculated table in each model", "A JSON theme file"],
+        correct: 0,
+        explanation: "A dataflow runs Power Query in the service and stores the cleaned table, so the logic lives in one place and the source is read once. Each semantic model then connects to the dataflow. A .pbids file only stores connection details." },
+      { id: 144, skill: "1.1", type: "single",
+        question: "You build a model from an Excel workbook that is stored in OneDrive for work. You connected to it through the synced folder path C:\\Users\\you\\OneDrive. After publishing, scheduled refresh fails because the service cannot reach the file. You must enable refresh without installing a gateway. What should you do?",
+        options: ["Change the source to the file's OneDrive or SharePoint URL by using the Web or SharePoint folder connector", "Set the privacy level of the file to Public", "Change the storage mode of the table to DirectQuery", "Save the workbook as a .pbit file"],
+        correct: 0,
+        explanation: "A path on your C: drive is a local source, so the service would need a gateway to reach it. The same file addressed by its OneDrive or SharePoint URL is a cloud source that the service can refresh directly with your credentials." },
+      { id: 145, skill: "1.1", type: "single",
+        question: "A SQL Server database used by 20 queries in a .pbix file has been moved to a new server. The server name is typed into every query. What is the quickest way to repoint all of the queries?",
+        options: ["File > Options and settings > Data source settings > Change Source", "Open each query in the Advanced Editor and edit the server name", "Delete the queries and use Get data again", "Modeling > Manage relationships"],
+        correct: 0,
+        explanation: "Data source settings lists each distinct source once. Change Source updates the server for every query that uses it. Afterwards, replacing the hard-coded name with a parameter makes the next move even easier." },
+      { id: 146, skill: "1.1", type: "dropdown",
+        question: "For each statement about storage modes, select Yes if the statement is true. Otherwise, select No.",
+        blanks: [
+          { label: "You can add a DAX calculated table to a model whose tables use Import mode.", options: ["Yes", "No"], correct: 0 },
+          { label: "Visuals built on a DirectQuery table show the data as it was at the last scheduled refresh.", options: ["Yes", "No"], correct: 1 },
+          { label: "A model that contains both Import tables and DirectQuery tables is called a composite model.", options: ["Yes", "No"], correct: 0 }
+        ],
+        explanation: "Import supports every modeling feature. DirectQuery visuals query the source when they render, so they do not wait for a scheduled refresh. Mixing storage modes in one model makes it a composite model." },
+
+      // ── 1.2 Profile and clean the data ──
+      { id: 147, skill: "1.2", type: "single",
+        question: "A CSV file from the London office stores dates as day/month/year, for example 25/03/2026. Your computer uses United States regional settings. After Power Query sets the column to Date, every row where the day is greater than 12 shows Error, and other rows have the day and month swapped. What should you do?",
+        options: ["Remove the Changed Type step, then use Change Type > Using Locale and choose Date with English (United Kingdom)", "Select the column and choose Replace Errors with null", "Split the column by the / delimiter and delete the first part", "Set the column data type to Text and leave it"],
+        correct: 0,
+        explanation: "Using Locale tells Power Query which regional format the source text is written in, so 25/03/2026 is read as 25 March. Replacing errors would hide the failed rows and leave the swapped ones wrong." },
+      { id: 148, skill: "1.2", type: "single",
+        question: "A Discount column contains null wherever no discount was given. A custom column that subtracts Discount from Price returns null for those rows. Every row must be kept, and a missing discount must count as zero. What should you do?",
+        options: ["Select Discount and use Replace Values to replace null with 0", "Select Discount and use Replace Errors with 0", "Select Discount and use Remove Empty", "Select Discount and use Fill Down"],
+        correct: 0,
+        explanation: "A null is an empty value, not an error, so Replace Errors does nothing to it. Replace Values swaps null for 0 and keeps every row. Remove Empty would delete the rows, and Fill Down would copy another row's discount." },
+      { id: 149, skill: "1.2", type: "dropdown",
+        question: "A column contains exactly these six values. What does Column distribution report for the column?",
+        exhibit: `Red
+Red
+Blue
+Green
+Green
+Black`,
+        blanks: [
+          { label: "Distinct", options: ["2", "3", "4", "6"], correct: 2 },
+          { label: "Unique", options: ["2", "3", "4", "6"], correct: 0 }
+        ],
+        explanation: "Distinct counts the different values: Red, Blue, Green and Black, so 4. Unique counts the values that appear exactly once: Blue and Black, so 2." },
+      { id: 150, skill: "1.2", type: "single",
+        question: "CustomerID should be a key. For a 10,000-row Customer query, Column distribution (based on the entire data set) shows 9,800 distinct and 9,650 unique values. You need to look at the offending rows before you decide how to fix them. What should you do?",
+        options: ["Select CustomerID and choose Keep Rows > Keep Duplicates", "Select CustomerID and choose Remove Duplicates", "Select CustomerID and choose Remove Errors", "Change the data type of CustomerID to Whole Number"],
+        correct: 0,
+        explanation: "Keep Duplicates filters the query down to the rows whose CustomerID appears more than once, so you can inspect them. Remove Duplicates would silently keep the first row of each and hide the reason they exist." },
+      { id: 151, skill: "1.2", type: "single",
+        question: "An Email column holds values such as ana.ruiz@contoso.com. You need a new column that contains only the part after the @ sign. You do not know M and want Power Query to work out the transformation from a few sample results that you type. Which feature should you use?",
+        options: ["Column From Examples", "Conditional Column", "Index Column", "Pivot Column"],
+        correct: 0,
+        explanation: "With Column From Examples you type the result you want for one or two rows and Power Query infers the M transformation and applies it to every row." },
+      { id: 152, skill: "1.2", type: "single",
+        question: "A query that has worked for months fails on refresh with: \"Expression.Error: The column 'Region' of the table wasn't found.\" The owner of the source file recently renamed the Region column to Sales Region. What should you do?",
+        options: ["Edit the applied steps that refer to Region so that they use the new column name", "Change the privacy level of the source to Organizational", "Re-enter the credentials in Data source settings", "Turn off Column quality"],
+        correct: 0,
+        explanation: "Applied steps refer to columns by name. When a source column is renamed or removed, any step that names it fails with this error. Fix the step, or rename the column back in an early step. It is not a privacy or credentials problem." },
+
+      // ── 1.3 Transform and load the data ──
+      { id: 153, skill: "1.3", type: "single",
+        question: "You must combine a CRM customer list with a billing customer list. The two systems share no key, and company names differ slightly, for example 'Contoso Ltd' and 'Contoso Limited'. Which Power Query feature should you use?",
+        options: ["Merge Queries with fuzzy matching turned on, adjusting the similarity threshold as needed", "Append Queries", "Merge Queries with the Left Anti join kind", "Group By on the company name"],
+        correct: 0,
+        explanation: "Fuzzy matching in a merge compares text by similarity instead of exact equality. You can tune the similarity threshold and supply a transformation table of known equivalents such as Ltd and Limited." },
+      { id: 154, skill: "1.3", type: "single",
+        question: "Each row of a Products query has a Tags column that holds several values in one cell, for example 'outdoor;waterproof;sale'. You need one row per product per tag. What should you do?",
+        options: ["Split Column by Delimiter, and under Advanced options split into Rows", "Split Column by Delimiter into Columns, then Transpose", "Pivot the Tags column", "Group By on Tags"],
+        correct: 0,
+        explanation: "Splitting into rows repeats the product once for each tag in the cell. Splitting into columns would create Tags.1, Tags.2 and so on, which you would then have to unpivot." },
+      { id: 155, skill: "1.3", type: "single",
+        question: "You merge Customers (one row per customer) with Orders (many rows per customer) by using a Left Outer join. You need a column with the number of orders for each customer, and the Customers query must still have one row per customer. What should you do with the new table column?",
+        options: ["Select the expand icon, choose Aggregate, and count an Orders column", "Select the expand icon and choose Expand for all Orders columns", "Remove the column and use Append Queries instead", "Unpivot the column"],
+        correct: 0,
+        explanation: "Aggregate summarizes the matching rows into a single value, so each customer stays on one row. Expand would repeat the customer once for every order." },
+      { id: 156, skill: "1.3", type: "dropdown",
+        question: "You merge an Employees query (first) with a Badges query (second). Select the join kind that meets each requirement.",
+        blanks: [
+          { label: "Return all rows from both queries, matched where possible.", options: ["Inner", "Left Anti", "Right Anti", "Full Outer"], correct: 3 },
+          { label: "Return only employees who have a badge.", options: ["Inner", "Left Anti", "Right Anti", "Full Outer"], correct: 0 },
+          { label: "Return only badges that do not belong to any employee.", options: ["Inner", "Left Anti", "Right Anti", "Full Outer"], correct: 2 }
+        ],
+        explanation: "Full Outer keeps everything from both sides. Inner keeps only matches. Anti joins keep the non-matching rows of one side: Left Anti for the first query, Right Anti for the second." },
+      { id: 157, skill: "1.3", type: "dropdown",
+        question: "You are designing a star schema. Classify each table.",
+        blanks: [
+          { label: "OrderLines: one row per item sold, with ProductKey, DateKey, Quantity and Amount.", options: ["Fact table", "Dimension table"], correct: 0 },
+          { label: "Customer: one row per customer, with Name, Segment and City.", options: ["Fact table", "Dimension table"], correct: 1 },
+          { label: "Date: one row per day, with Month, Quarter and Year.", options: ["Fact table", "Dimension table"], correct: 1 }
+        ],
+        explanation: "Fact tables record events at one grain and hold keys plus numeric values to aggregate. Dimension tables hold one row per entity and the descriptive attributes you filter and group by." },
+      { id: 158, skill: "1.3", type: "single",
+        question: "A query on a 400-million-row SQL Server table first applies a custom M function that cannot fold, and then filters the rows to the current year. Refresh downloads the whole table. What should you do to shorten refresh?",
+        options: ["Move the row filter above the step that does not fold", "Add an index column as the first step", "Wrap the source step in Table.Buffer", "Duplicate the query"],
+        correct: 0,
+        explanation: "Folding stops at the first step that cannot be translated to SQL, and every later step runs locally on all the rows downloaded so far. Putting the filter first lets SQL Server return only the current year." },
+      { id: 159, skill: "1.3", type: "single",
+        question: "You append Sales2025 to Sales2024. In the result there is a 'Cust ID' column that is null for every 2025 row and a 'CustomerID' column that is null for every 2024 row. What caused this, and what is the fix?",
+        options: ["Append matches columns by name; rename the column in one query so that both use the same name before appending", "Append matches columns by position; reorder the columns in one query", "The data types differ; change both columns to Text", "The join kind is wrong; change it to Full Outer"],
+        correct: 0,
+        explanation: "Append lines columns up by name, not by position. A column that exists under a different name in each query becomes two half-empty columns. Rename it first so that the names match." },
+      { id: 160, skill: "1.3", type: "single",
+        question: "You want to try a different set of transformations on an existing query. The new query must contain all of the current steps so that you can edit them, and changes to either query must never affect the other. What should you do?",
+        options: ["Duplicate the query", "Reference the query", "Clear Enable load on the query", "Append the query to itself"],
+        correct: 0,
+        explanation: "Duplicate copies every step into an independent query. A reference has a single step that points at the original, so it cannot edit the original's steps and it changes whenever the original changes." },
+      { id: 161, skill: "1.3", type: "order",
+        question: "A CSV export begins with three lines of report title text. The fourth line holds the column names and the data follows. Which three actions should you perform in sequence to prepare the query?",
+        steps: ["Remove Top Rows, and enter 3", "Use First Row as Headers", "Set the data type of each column"],
+        extra: ["Transpose the table", "Remove Duplicates on the first column"],
+        explanation: "Remove the title lines first so that the header line becomes row one, promote it to headers, and only then set data types. Typing the columns earlier would turn the header text into errors." },
+      { id: 162, skill: "1.3", type: "dropdown",
+        question: "A Qty column is stored as text and sometimes contains 'N/A'. You need a custom column that returns the number, or null when the text cannot be converted. Complete the M expression.",
+        code: `= [ A ] Number.From([Qty]) [ B ] null`,
+        blanks: [
+          { label: "A", options: ["try", "each", "let", "if"], correct: 0 },
+          { label: "B", options: ["otherwise", "else", "in", "then"], correct: 0 }
+        ],
+        explanation: "try ... otherwise evaluates an expression and returns the fallback value when the expression raises an error. It is the M way to handle errors row by row without a separate Replace Errors step." },
+
+      // ── 2.1 Design and implement a data model ──
+      { id: 163, skill: "2.1", type: "single",
+        question: "A DirectQuery model relates Sales to Product. In the source database, every Sales row has a valid ProductID and the column never contains nulls. You need to make the queries that Power BI sends more efficient without changing storage mode. Which relationship option should you select?",
+        options: ["Assume referential integrity", "Cross-filter direction: Both", "Make this relationship active", "Apply security filter in both directions"],
+        correct: 0,
+        explanation: "Assume referential integrity is available on DirectQuery relationships. It tells Power BI that every row has a match, so it can generate INNER JOIN instead of OUTER JOIN statements, which the source usually runs faster." },
+      { id: 164, skill: "2.1", type: "single",
+        question: "You relate Product[ProductID] to Sales[ProductID] and expect a one-to-many relationship. Power BI offers only many-to-many. What is the most likely cause?",
+        options: ["Product[ProductID] contains duplicate or blank values", "Sales[ProductID] contains duplicate values", "The Sales table uses Import mode", "The Product table is hidden in Report view"],
+        correct: 0,
+        explanation: "The one side of a relationship must hold unique, non-blank values. Duplicates in Sales are expected because it is the many side. Find and remove the duplicate product rows in Power Query, then set the cardinality to one-to-many." },
+      { id: 165, skill: "2.1", type: "single",
+        question: "Report authors often build visuals that drill from Category to Subcategory to Product. You want them to add all three levels to a visual in one action, in the right order. What should you create in the Product table?",
+        options: ["A hierarchy that contains Category, Subcategory and Product", "A calculated column that concatenates the three columns", "A measure for each level", "Three display folders"],
+        correct: 0,
+        explanation: "A hierarchy groups related columns in drill order. Dragging it onto an axis adds every level and turns on the drill controls. Display folders only organize the field list." },
+      { id: 166, skill: "2.1", type: "single",
+        question: "The source database stores products in three normalized tables: Product, Subcategory and Category. In the model they form a chain of relationships to Sales. You want a simpler model that follows star schema guidance. What should you do?",
+        options: ["In Power Query, merge Subcategory and Category into Product to form one Product dimension, and do not load the other two", "Set every relationship in the chain to filter in both directions", "Relate Category directly to Sales as well", "Convert the three tables to calculated tables"],
+        correct: 0,
+        explanation: "A chain of dimension tables is a snowflake. Flattening it into one Product dimension gives fewer tables and relationships, shorter filter paths and a simpler field list." },
+      { id: 167, skill: "2.1", type: "single",
+        question: "The model has a Date table that is marked as a date table. You need a second, identical table named Ship Date for a role-playing dimension, without adding another query to Power Query Editor. What should you create?",
+        options: ["A calculated table with the expression Ship Date = 'Date'", "A measure with the expression Ship Date = MAX('Date'[Date])", "A numeric range parameter", "A calculation group"],
+        correct: 0,
+        explanation: "A calculated table can copy another table with a one-line DAX expression. It is rebuilt at refresh and can have its own active relationship to Sales[ShipDate]." },
+      { id: 168, skill: "2.1", type: "dropdown",
+        question: "For each statement about calculated columns and measures in an Import model, select Yes if the statement is true. Otherwise, select No.",
+        blanks: [
+          { label: "A calculated column is stored in the model and increases its size.", options: ["Yes", "No"], correct: 0 },
+          { label: "The value of a calculated column changes when a report user changes a slicer.", options: ["Yes", "No"], correct: 1 },
+          { label: "A measure is evaluated at query time in the filter context of the visual.", options: ["Yes", "No"], correct: 0 }
+        ],
+        explanation: "Calculated columns are computed once at refresh, row by row, and stored, so slicers cannot change them. Measures are not stored; they are calculated for each cell of a visual using the filters in effect there." },
+      { id: 169, skill: "2.1", type: "single",
+        question: "A Date table is related to Sales on an integer DateKey column in the format YYYYMMDD. The Date table also has a Date column of type Date. Measures that use TOTALYTD and SAMEPERIODLASTYEAR return wrong results. What should you do?",
+        options: ["Use Mark as date table and select the Date column", "Change the relationship to filter in both directions", "Turn on Auto date/time", "Change DateKey to the Text data type"],
+        correct: 0,
+        explanation: "When the relationship is on a column that is not of type Date, time intelligence works correctly only if the table is marked as a date table. Marking it tells DAX which column holds the dates." },
+      { id: 170, skill: "2.1", type: "single",
+        question: "A model has a Sales fact table and a Returns fact table. Both contain a ProductID column. Users need one visual that shows sales and returns by product. How should you model this?",
+        options: ["Relate both fact tables to a shared Product dimension and put the Product columns on the visual", "Create a many-to-many relationship directly between Sales and Returns on ProductID", "Merge Returns into Sales as extra columns on the matching rows", "Create a bidirectional one-to-one relationship between Sales and Returns"],
+        correct: 0,
+        explanation: "Fact tables should not be related to each other. A shared (conformed) dimension filters both, so one visual can show measures from each side by side. A direct many-to-many relationship between facts gives ambiguous totals." },
+
+      // ── 2.2 Create model calculations by using DAX ──
+      { id: 171, skill: "2.2", type: "single",
+        question: "The Sales table contains exactly the three rows shown. What does the measure Revenue = SUMX(Sales, Sales[Qty] * Sales[Price]) return when no filters are applied?",
+        exhibit: `Product   Qty   Price
+A          2     10
+A          1     10
+B          3      5`,
+        options: ["45", "150", "25", "6"],
+        correct: 0,
+        explanation: "SUMX works row by row: 2 x 10 = 20, 1 x 10 = 10 and 3 x 5 = 15, which add up to 45. The answer 150 comes from the classic mistake SUM(Qty) * SUM(Price), which is 6 x 25." },
+      { id: 172, skill: "2.2", type: "single",
+        question: "In the Product table you add this calculated column:\n\nProduct Sales = SUM(Sales[Amount])\n\nProduct is on the one side of a relationship to Sales. What does the column contain?",
+        options: ["The grand total of Sales[Amount], repeated on every product row", "Each product's own total sales", "Blank on every row", "An error, because SUM cannot be used in a calculated column"],
+        correct: 0,
+        explanation: "A calculated column has a row context but no filter context, so SUM sees the whole Sales table. Wrapping it in CALCULATE turns the current row into a filter (context transition) and returns each product's own total." },
+      { id: 173, skill: "2.2", type: "dropdown",
+        question: "You need a measure that returns the year-over-year change in sales as a percentage. Complete the DAX.",
+        code: `Sales YoY % =
+VAR PriorYear =
+    CALCULATE( [Total Sales], [ A ]( 'Date'[Date], -1, YEAR ) )
+[ B ]
+    DIVIDE( [Total Sales] - PriorYear, PriorYear )`,
+        blanks: [
+          { label: "A", options: ["DATEADD", "DATESYTD", "DATEDIFF", "LASTDATE"], correct: 0 },
+          { label: "B", options: ["RETURN", "IN", "THEN", "EVALUATE"], correct: 0 }
+        ],
+        explanation: "DATEADD shifts the dates in the current context back by one year. VAR stores the prior-year value once, and RETURN gives the final expression. DATEDIFF returns a number of intervals, not a set of dates." },
+      { id: 174, skill: "2.2", type: "single",
+        question: "A table visual lists product names. You add this measure and it shows 1 on every row:\n\nRank = RANKX( VALUES('Product'[ProductName]), [Total Sales] )\n\nHow should you change the measure so that products are ranked against each other?",
+        options: ["Replace VALUES('Product'[ProductName]) with ALL('Product'[ProductName])", "Replace RANKX with SUMX", "Wrap [Total Sales] in DISTINCTCOUNT", "Replace VALUES with RELATED"],
+        correct: 0,
+        explanation: "On each row of the visual, VALUES returns only that row's product, so it is always ranked first out of one. ALL returns every product name regardless of the row, which gives RANKX a full list to rank against. Use ALLSELECTED to rank within the products left by slicers." },
+      { id: 175, skill: "2.2", type: "single",
+        question: "A card uses this measure as a dynamic title:\n\nTitle = \"Sales for \" & SELECTEDVALUE( Region[Region], \"all regions\" )\n\nA user selects both East and West in the Region slicer. What does the card show?",
+        options: ["Sales for all regions", "Sales for East, West", "Sales for East", "An error"],
+        correct: 0,
+        explanation: "SELECTEDVALUE returns the column's value only when exactly one value is in the filter context. With zero or several values it returns the alternate result, here 'all regions'." },
+      { id: 176, skill: "2.2", type: "single",
+        question: "A matrix shows Product[Category] and Product[ProductName] on rows. You need each product's sales as a percentage of its own category's total. Which denominator should you use?",
+        options: ["CALCULATE([Total Sales], ALLEXCEPT('Product', 'Product'[Category]))", "CALCULATE([Total Sales], ALL('Product'))", "CALCULATE([Total Sales], VALUES('Product'[ProductName]))", "CALCULATE([Total Sales], 'Product'[Category])"],
+        correct: 0,
+        explanation: "ALLEXCEPT removes every filter on the Product table except the one on Category, so the denominator is the category total. ALL('Product') would give the grand total across all categories." },
+      { id: 177, skill: "2.2", type: "single",
+        question: "The Sales table has one row per order. You need a measure that returns the number of orders with an Amount greater than 1,000. Which expression should you use?",
+        options: ["CALCULATE(COUNTROWS(Sales), Sales[Amount] > 1000)", "COUNT(Sales[Amount] > 1000)", "SUM(Sales[Amount]) > 1000", "DISTINCTCOUNT(Sales[Amount]) - 1000"],
+        correct: 0,
+        explanation: "COUNTROWS counts the rows of Sales, and the filter argument in CALCULATE limits those rows to orders over 1,000. COUNT accepts only a column reference, and the third option returns TRUE or FALSE." },
+      { id: 178, skill: "2.2", type: "dropdown",
+        question: "You need a running total of sales from the first date in the Date table up to the last date visible in the current filter context. Complete the DAX.",
+        code: `Cumulative Sales =
+CALCULATE(
+    [Total Sales],
+    FILTER(
+        [ A ]( 'Date'[Date] ),
+        'Date'[Date] <= [ B ]( 'Date'[Date] )
+    )
+)`,
+        blanks: [
+          { label: "A", options: ["ALL", "VALUES", "RELATED", "DISTINCT"], correct: 0 },
+          { label: "B", options: ["MAX", "MIN", "SUM", "COUNT"], correct: 0 }
+        ],
+        explanation: "ALL removes the date filter from the visual so that earlier dates can be included. MAX returns the last date in the current context, and the comparison keeps every date up to it." },
+      { id: 179, skill: "2.2", type: "single",
+        question: "An AccountBalance table holds one balance row per account for each business day. There are no rows for weekends. A month-end balance measure that uses LASTDATE('Date'[Date]) returns blank for every month that ends on a weekend. Which change fixes the measure?",
+        options: ["Use LASTNONBLANK('Date'[Date], CALCULATE(SUM(AccountBalance[Balance]))) as the filter instead of LASTDATE", "Use TOTALMTD instead of CALCULATE", "Use SUMX over the Date table", "Use FIRSTDATE('Date'[Date]) as the filter"],
+        correct: 0,
+        explanation: "LASTDATE returns the last calendar date, which has no balance rows when it falls on a weekend. LASTNONBLANK returns the last date for which the expression is not blank, which is the last business day that has data." },
+      { id: 180, skill: "2.2", type: "single",
+        question: "Delivery times are mostly 2 to 4 days, but a few orders took more than 60 days. You need a measure of typical delivery time that these extreme orders barely affect. Which function should you use?",
+        options: ["MEDIAN", "AVERAGE", "MAX", "SUM"],
+        correct: 0,
+        explanation: "The median is the middle value, so a handful of extreme values does not move it. The average is pulled upward by the 60-day orders." },
+      { id: 181, skill: "2.2", type: "single",
+        question: "A matrix shows the measure Customers = DISTINCTCOUNT(Sales[CustomerID]) by month. January shows 100, February shows 120 and the Total row shows 180. A manager says the total should be 220. What explains the total?",
+        options: ["The total is evaluated across both months together, so customers who bought in both months are counted once", "The measure contains a bug and should use COUNT", "The matrix is filtered by a hidden slicer", "Totals in a matrix always show the average of the rows"],
+        correct: 0,
+        explanation: "A measure is calculated separately for every cell, including the total, in that cell's own filter context. The total is not the sum of the rows. Forty customers bought in both months, so 100 + 120 - 40 = 180 distinct customers." },
+      { id: 182, skill: "2.2", type: "single",
+        question: "A model contains this measure:\n\nSales YTD = TOTALYTD( [Total Sales], 'Date'[Date] )\n\nWhich expression returns the same result?",
+        options: ["CALCULATE([Total Sales], DATESYTD('Date'[Date]))", "CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))", "CALCULATE([Total Sales], ALL('Date'))", "SUMX('Date', [Total Sales])"],
+        correct: 0,
+        explanation: "TOTALYTD is shorthand for CALCULATE with DATESYTD as the filter. DATESYTD returns the dates from the start of the year to the last date in context. The same pairing exists for quarter and month." },
+      { id: 183, skill: "2.2", type: "dropdown",
+        question: "You add a calculation item named YTD to a calculation group. It must return the year-to-date value of whichever measure is on the visual. Complete the DAX for the calculation item.",
+        code: `CALCULATE( [ A ], DATESYTD( 'Date'[Date] ) )`,
+        blanks: [
+          { label: "A", options: ["SELECTEDMEASURE()", "SELECTEDVALUE()", "[Total Sales]", "ALLSELECTED()"], correct: 0 }
+        ],
+        explanation: "SELECTEDMEASURE() is a placeholder for the measure currently being evaluated, which is what lets one calculation item work for every measure. Naming [Total Sales] would tie the item to a single measure." },
+
+      // ── 2.3 Optimize model performance ──
+      { id: 184, skill: "2.3", type: "single",
+        question: "A DirectQuery fact table has 5 billion rows. Most visuals show totals by month and product category and are slow. A few visuals still need individual transactions. You must speed up the summary visuals and keep the detail available. What should you do?",
+        options: ["Add an Import table that is summarized by month and category, and map it to the fact table with Manage aggregations", "Change the whole fact table to Import", "Hide the fact table in Report view", "Set every relationship to filter in both directions"],
+        correct: 0,
+        explanation: "User-defined aggregations let Power BI answer summary queries from a small in-memory table and fall back to the DirectQuery detail table only when a visual needs it. Importing 5 billion rows is not practical." },
+      { id: 185, skill: "2.3", type: "single",
+        question: "A DirectQuery report page has six slicers. Every single slicer click sends a new set of queries to the source, and users usually change several slicers before they look at the visuals. How can you reduce the number of queries sent?",
+        options: ["In the Query reduction options, add an Apply button to the slicers", "Turn on Auto date/time", "Add more visuals to the page", "Increase the scheduled refresh frequency"],
+        correct: 0,
+        explanation: "Query reduction settings can add an Apply button to slicers and filters, so queries are sent once after the user has finished choosing. They can also turn off cross-highlighting by default." },
+      { id: 186, skill: "2.3", type: "single",
+        question: "A 50-million-row Import table needs a FullName column that joins FirstName and LastName. You want the best compression and the fastest refresh. Where should you create the column?",
+        options: ["In Power Query, or in the source query, as a custom column", "In the model, as a DAX calculated column", "On the visual, as a visual calculation", "In the report, as a measure"],
+        correct: 0,
+        explanation: "Columns created in Power Query or at the source are compressed together with the rest of the table when it loads. DAX calculated columns are computed after the load and generally compress less well, so prefer them only when the logic needs DAX." },
+      { id: 187, skill: "2.3", type: "single",
+        question: "Performance Analyzer shows a long DAX query time for a visual. Its measure evaluates the same expensive CALCULATE expression three times: once in an IF test and twice in the result. What is the simplest improvement?",
+        options: ["Store the result of the expression in a variable (VAR) and reuse the variable", "Convert the measure to a calculated table", "Set the cross-filter direction to Both", "Change the visual's theme colors"],
+        correct: 0,
+        explanation: "A variable is evaluated once and its result is reused wherever it appears, which avoids repeating the same work. Variables also make the measure easier to read and debug." },
+      { id: 188, skill: "2.3", type: "dropdown",
+        question: "Performance Analyzer reports the following durations, in milliseconds, for three visuals. Select the best first action for each visual.",
+        exhibit: `Visual        DAX query   Visual display   Other
+Sales matrix      6,200            90        40
+Store map            80         4,900        60
+Margin card          60            70     5,300`,
+        blanks: [
+          { label: "Sales matrix", options: ["Optimize the measure or the model", "Simplify the visual, for example show fewer data points", "Reduce the number of visuals on the page"], correct: 0 },
+          { label: "Store map", options: ["Optimize the measure or the model", "Simplify the visual, for example show fewer data points", "Reduce the number of visuals on the page"], correct: 1 },
+          { label: "Margin card", options: ["Optimize the measure or the model", "Simplify the visual, for example show fewer data points", "Reduce the number of visuals on the page"], correct: 2 }
+        ],
+        explanation: "DAX query is the time the model takes to answer. Visual display is the time taken to draw the result. Other is mostly time spent waiting in the queue behind other visuals, so the cure is fewer visuals." },
+
+      // ── 3.1 Create reports ──
+      { id: 189, skill: "3.1", type: "dropdown",
+        question: "A column chart has a Year > Quarter hierarchy on its axis and currently shows 2024 and 2025. Select the drill control that produces each result.",
+        blanks: [
+          { label: "Eight columns: Q1 to Q4 for 2024, followed by Q1 to Q4 for 2025.", options: ["Expand all down one level in the hierarchy", "Go to the next level in the hierarchy", "Drill up"], correct: 0 },
+          { label: "Four columns: Q1 to Q4, each one combining both years.", options: ["Expand all down one level in the hierarchy", "Go to the next level in the hierarchy", "Drill up"], correct: 1 }
+        ],
+        explanation: "Expand keeps the parent level, so each quarter stays inside its year. Go to the next level drops the parent and aggregates each quarter across all years." },
+      { id: 190, skill: "3.1", type: "single",
+        question: "You need a visual with product categories on rows, years on columns, subtotals for each, and the ability to expand a category to see its products. Which visual should you use?",
+        options: ["Matrix", "Table", "Multi-row card", "Treemap"],
+        correct: 0,
+        explanation: "A matrix groups on rows and on columns, shows subtotals and supports expanding and collapsing hierarchy levels. A table is a flat list with no column grouping." },
+      { id: 191, skill: "3.1", type: "single",
+        question: "You have a line chart of monthly sales. You need to show the same chart once for each of eight regions, arranged in a grid with shared axes, in a single visual. What should you do?",
+        options: ["Add Region to the Small multiples well", "Add Region to the Tooltips well", "Copy the chart eight times and add a visual-level filter to each copy", "Add Region as a page-level filter"],
+        correct: 0,
+        explanation: "Small multiples split one visual into a grid of mini charts, one per value of the field, all using the same axes so they are easy to compare." },
+      { id: 192, skill: "3.1", type: "single",
+        question: "You need one visual that shows monthly sales in millions as columns and margin percentage as a line. The two measures have very different scales. Which visual should you use?",
+        options: ["Line and clustered column chart, with the line on a secondary axis", "100% stacked column chart", "Scatter chart", "Waterfall chart"],
+        correct: 0,
+        explanation: "A combo chart draws columns and a line together, and the secondary Y axis gives the percentage its own scale. On a single axis the margin line would sit flat along the bottom." },
+      { id: 193, skill: "3.1", type: "single",
+        question: "A report page must always show the most recent 30 days of data. Nobody should have to update a date selection each day. What should you add to the page?",
+        options: ["A relative date filter on the Date column, set to the last 30 days", "A basic filter with 30 dates ticked", "A Top N filter that shows 30 items", "A bookmark that stores today's date range"],
+        correct: 0,
+        explanation: "Relative date filtering is evaluated against the current date every time the report is opened, so the window moves forward by itself. A ticked list or a bookmark is fixed at the time it was made." },
+      { id: 194, skill: "3.1", type: "single",
+        question: "A table visual lists stores and a Variance % measure. You need to show a red, amber or green symbol beside each value according to thresholds. What should you use?",
+        options: ["Conditional formatting: Icons", "Conditional formatting: Data bars", "A gauge visual for each store", "A sensitivity label"],
+        correct: 0,
+        explanation: "Icon conditional formatting places a symbol next to or instead of each value based on rules that you define. Data bars draw a bar whose length reflects the value." },
+      { id: 195, skill: "3.1", type: "single",
+        question: "The sales team wants to see how many opportunities remain at each stage of the pipeline, from Lead to Qualified to Proposal to Won, so that the drop-off between stages is obvious. Which visual should you use?",
+        options: ["Funnel chart", "Waterfall chart", "Ribbon chart", "Donut chart"],
+        correct: 0,
+        explanation: "A funnel chart shows a sequence of stages and how the value shrinks from one to the next. A waterfall shows increases and decreases between a starting and an ending total." },
+      { id: 196, skill: "3.1", type: "single",
+        question: "Business users want to type a question such as 'total sales by region last year' on a report page and get a visual as the answer. What should you add to the page?",
+        options: ["A Q&A visual", "A slicer", "A key influencers visual", "A paginated report visual"],
+        correct: 0,
+        explanation: "The Q&A visual turns a natural language question into a visual. You can improve its answers by adding synonyms for tables and columns." },
+
+      // ── 3.2 Enhance reports for usability and storytelling ──
+      { id: 197, skill: "3.2", type: "single",
+        question: "A page has a chart, a table and three slicers. You need a bookmark that only shows or hides the chart. When it is used, the table, the slicers and their selections must stay exactly as the user left them. Which bookmark options should you use?",
+        options: ["Select the chart, then create the bookmark with 'Selected visuals' chosen and Data cleared", "Create the bookmark with 'All visuals' chosen and Data selected", "Create the bookmark with Current page cleared only", "Group the chart with the slicers and bookmark the group"],
+        correct: 0,
+        explanation: "'Selected visuals' limits the bookmark to the visuals that were selected when it was created or updated, so nothing else is touched. Clearing Data stops it from restoring filters and slicer values." },
+      { id: 198, skill: "3.2", type: "single",
+        question: "Users drill through from a sales chart to a Customer Details page. The details page opens filtered to the customer, but it ignores the Year slicer that was applied on the source page. Which setting on the drillthrough page should you change?",
+        options: ["Turn on Keep all filters", "Turn on Cross-report", "Turn on Allow use as tooltip", "Change the page type to Hidden"],
+        correct: 0,
+        explanation: "With Keep all filters on, the drillthrough carries the whole filter context of the source data point, including slicers and page filters. With it off, only the drillthrough field is passed." },
+      { id: 199, skill: "3.2", type: "single",
+        question: "Users of a Sales Summary report need to right-click a product and open the Product Details page, which is in a different report in the same workspace. What should you configure?",
+        options: ["Cross-report drillthrough, turned on in both reports", "A bookmark navigator", "Sync slicers", "A page navigator"],
+        correct: 0,
+        explanation: "Cross-report drillthrough lets a page in one report be a drillthrough target for another report in the same workspace or app. It must be allowed in the source report and turned on for the target page, and the field names must match." },
+      { id: 200, skill: "3.2", type: "single",
+        question: "A background image on a page covers a button, so users cannot select the button. What should you do?",
+        options: ["In the Selection pane, move the button above the image in the layer order", "Clear the Data option on a bookmark", "Set Edit interactions to None for the image", "Add alt text to the button"],
+        correct: 0,
+        explanation: "The Selection pane lists the objects on a page in layer order. The item higher in the list sits in front. Bring forward and Send backward on the Format tab do the same thing." },
+      { id: 201, skill: "3.2", type: "single",
+        question: "A DirectQuery report runs on a Fabric capacity. A monitoring page must refresh its visuals only when new rows arrive in the source, not on a fixed timer. What should you configure?",
+        options: ["Automatic page refresh with change detection, based on a measure", "Automatic page refresh with a fixed interval of one second", "A scheduled refresh every 30 minutes", "An email subscription"],
+        correct: 0,
+        explanation: "Change detection polls a measure, such as a count of rows or the latest timestamp, and refreshes the page only when its value changes. It needs a Premium or Fabric capacity. A fixed interval refreshes whether or not anything changed." },
+      { id: 202, skill: "3.2", type: "single",
+        question: "A table lists customers. You want a visible button labeled 'View details' that takes the user to the Customer Details drillthrough page for the customer selected in the table. The button should be unavailable until one customer is selected. What should you use?",
+        options: ["A button with the Drill through action type and the details page as its destination", "A button with the Bookmark action type", "A page navigator", "A button with the Web URL action type"],
+        correct: 0,
+        explanation: "A drillthrough button passes the current selection to the drillthrough page, exactly like a right-click drillthrough, and is disabled until the selection is valid. It makes drillthrough discoverable for users who never right-click." },
+
+      // ── 3.3 Identify patterns and trends ──
+      { id: 203, skill: "3.3", type: "single",
+        question: "A column chart shows the delivery time of each depot. You need a line across the chart at the value that 90% of the depots fall below, and it must recalculate when filters change. What should you add from the Analytics pane?",
+        options: ["A percentile line set to 90", "A constant line", "A max line", "A forecast"],
+        correct: 0,
+        explanation: "A percentile line is drawn at the value below which the chosen percentage of the data points fall, and it responds to the current filters. A constant line stays at a number that you type." },
+      { id: 204, skill: "3.3", type: "single",
+        question: "A bar chart shows sales for 40 countries. You need to combine 12 small countries into a single bar named Other markets, without writing DAX and without changing the source data. What should you do?",
+        options: ["Select the 12 bars, right-click and choose Group data, then rename the group", "Create bins on the Country column", "Use Automatically find clusters", "Add a Top N filter"],
+        correct: 0,
+        explanation: "Grouping combines hand-picked categories into a new group and adds a new field to the model that you can use in any visual. Binning creates equal-sized ranges and applies to numbers and dates, not text." },
+      { id: 205, skill: "3.3", type: "single",
+        question: "You use a Key influencers visual to analyze customer churn. You now want to see which combinations of attributes, for example customers on a monthly contract who also have no support plan, form the groups with the highest churn rate. What should you select?",
+        options: ["The Top segments tab of the visual", "The Analytics pane", "Expand all down one level", "A percentile line"],
+        correct: 0,
+        explanation: "The Key influencers tab ranks single factors. The Top segments tab finds groups defined by a combination of factors and shows how large each segment is and how far its rate is above the average." },
+      { id: 206, skill: "3.3", type: "single",
+        question: "Anomaly detection is turned on for a line chart of daily orders. It marks dozens of points, most of which the business considers normal variation. What should you change?",
+        options: ["Lower the Sensitivity setting", "Raise the Sensitivity setting", "Change the X axis type to Categorical", "Add a trend line"],
+        correct: 0,
+        explanation: "Sensitivity controls the width of the expected range. A lower sensitivity widens the range, so only points that are far outside it are marked. Anomaly detection needs a continuous axis, so switching to Categorical would turn it off." },
+
+      // ── 4.1 Create and manage workspaces and assets ──
+      { id: 207, skill: "4.1", type: "single",
+        question: "A company must give 2,000 employees view-only access to Power BI reports. The employees have Fabric (Free) licenses, and the company does not want to buy 2,000 Pro licenses. What is required?",
+        options: ["Put the workspace on a Fabric capacity of F64 or larger, or a Premium capacity, and distribute the content to the users", "Add the users to a workspace on shared capacity as Viewers", "Send each user a .pbids file", "Enable Publish to web for the reports"],
+        correct: 0,
+        explanation: "Users without a Pro license can view content only when it is hosted on a Fabric capacity of F64 or larger, or on a Power BI Premium capacity. On shared capacity every viewer needs Pro. Publish to web would make the reports public." },
+      { id: 208, skill: "4.1", type: "single",
+        question: "A workspace uses the Premium Per User (PPU) license mode. You share a report in it with a colleague who has a Power BI Pro license, and the colleague cannot open it. Why?",
+        options: ["Content in a Premium Per User workspace can be viewed only by users who have a PPU license", "Pro users can open reports only in My workspace", "The report must be certified first", "The colleague must install an on-premises data gateway"],
+        correct: 0,
+        explanation: "PPU gives one user most Premium features, but everyone who consumes content from a PPU workspace must also hold a PPU license. This is the usual catch in licensing questions." },
+      { id: 209, skill: "4.1", type: "single",
+        question: "A semantic model's scheduled refresh has stopped running. The settings page shows that the schedule is disabled, although nobody changed it. What is the most likely cause?",
+        options: ["The refresh failed four times in a row, so the service disabled the schedule", "The semantic model was promoted", "The report received a new theme", "A data alert was triggered"],
+        correct: 0,
+        explanation: "After four consecutive scheduled refresh failures the service turns the schedule off and emails the owner. Fix the cause, often expired credentials or an offline gateway, then turn the schedule back on. A schedule is also paused when a model has not been used for two months." },
+      { id: 210, skill: "4.1", type: "single",
+        question: "One Power Query query merges a table from an on-premises SQL Server with a table from a cloud REST API. Scheduled refresh fails in the Power BI service. What must you configure?",
+        options: ["An on-premises data gateway in standard mode with both sources available through it, allowing the cloud source to refresh through the gateway", "A gateway for the SQL Server source only; the cloud source needs no setup", "No gateway; set both privacy levels to Public", "A gateway in personal mode on every report author's laptop"],
+        correct: 0,
+        explanation: "When a single query combines on-premises and cloud data, the whole mashup runs on the gateway. The cloud source must therefore also go through the gateway, either defined on it or allowed by the setting that lets cloud sources refresh through the gateway cluster." },
+      { id: 211, skill: "4.1", type: "single",
+        question: "Executives want a dashboard tile that shows a whole report page. The slicers on the page must work inside the dashboard, and the tile must reflect later changes to the report page. What should you do?",
+        options: ["Open the report page and select Pin to a dashboard to pin the live page", "Pin each visual on the page as a separate tile", "Export the page to PowerPoint and upload the file", "Create a subscription to the page"],
+        correct: 0,
+        explanation: "A live page tile is the report page itself: slicers and cross-filtering work, and edits to the page appear in the dashboard. Individually pinned visuals are static tiles that open the report when selected." },
+      { id: 212, skill: "4.1", type: "single",
+        question: "A column chart was pinned to a dashboard last month. Today you changed the visual in the report to a line chart and saved the report. The dashboard tile still shows a column chart. What should you do?",
+        options: ["Pin the changed visual again and delete the old tile", "Refresh the semantic model", "Select Update app", "Clear the browser cache"],
+        correct: 0,
+        explanation: "A pinned tile keeps the design the visual had when it was pinned. Its data updates when the model refreshes, but changes to the visual type or formatting do not flow through. Re-pin it to get the new design." },
+      { id: 213, skill: "4.1", type: "single",
+        question: "An analyst has published five reports to My workspace. Three colleagues now need to edit the reports and their semantic models together. What should the analyst do?",
+        options: ["Create a workspace, add the colleagues with a suitable role, and publish the content there", "Share each report from My workspace with the colleagues", "Email the .pbix files and merge the changes by hand", "Create a dashboard and share it"],
+        correct: 0,
+        explanation: "My workspace is a personal area and is not meant for collaboration. A workspace gives the team shared ownership through roles, and is also the starting point for publishing an app." },
+      { id: 214, skill: "4.1", type: "dropdown",
+        question: "For each statement about incremental refresh, select Yes if the statement is true. Otherwise, select No.",
+        blanks: [
+          { label: "The incremental refresh policy is defined on the table in Power BI Desktop before publishing.", options: ["Yes", "No"], correct: 0 },
+          { label: "The first refresh in the Power BI service loads the full historical period defined in the policy.", options: ["Yes", "No"], correct: 0 },
+          { label: "After the first refresh, every scheduled refresh reloads the entire table.", options: ["Yes", "No"], correct: 1 }
+        ],
+        explanation: "You define the policy in Desktop, but the service applies it. The first refresh builds every partition, so it is the slow one. Later refreshes reload only the recent period that the policy names, which is the whole point." },
+      { id: 215, skill: "4.1", type: "single",
+        question: "A sales manager sets a data alert on a dashboard tile. A colleague who views the same dashboard asks why she is not notified when the alert fires. What is the reason?",
+        options: ["A data alert belongs to the user who created it; each person must set their own", "Alerts are sent only to workspace Admins", "Alerts work only on line chart tiles", "The colleague needs Build permission on the semantic model"],
+        correct: 0,
+        explanation: "Data alerts are personal. Only the person who set the alert sees it and receives its notifications, even when the dashboard is shared. Alerts are also checked only when the underlying data refreshes." },
+
+      // ── 4.2 Secure and govern Power BI items ──
+      { id: 216, skill: "4.2", type: "single",
+        question: "An RLS role uses the filter [Login] = USERNAME(). The Login column holds addresses such as ana@contoso.com. The role works in the Power BI service, but returns no rows when you test it with View as in Power BI Desktop. Which change makes the filter behave the same in both places?",
+        options: ["Use USERPRINCIPALNAME() instead of USERNAME()", "Use USERELATIONSHIP() instead of USERNAME()", "Set the relationship to filter in both directions", "Change the Login column to the Whole Number data type"],
+        correct: 0,
+        explanation: "In Desktop, USERNAME() returns DOMAIN\\user, while in the service it returns the user principal name. USERPRINCIPALNAME() returns the sign-in address in both, so it matches the Login column everywhere." },
+      { id: 217, skill: "4.2", type: "single",
+        question: "A semantic model has two RLS roles. The East role filters Region to East and the West role filters Region to West. A viewer is a member of both roles. What does the viewer see?",
+        options: ["Rows for East and for West", "No rows, because the two filters conflict", "Rows for East only, because it was assigned first", "Every row in the model"],
+        correct: 0,
+        explanation: "Roles are additive. A user who belongs to several roles sees the union of what each role allows. A role can only grant access to rows; it cannot take away what another role grants." },
+      { id: 218, skill: "4.2", type: "single",
+        question: "A report carries the sensitivity label Confidential. A user exports the data behind a visual to a .csv file. What happens to the label?",
+        options: ["It is not applied to the .csv file, because labels and protection carry over only to supported formats such as Excel, PowerPoint and PDF", "The .csv file is encrypted and labeled Confidential", "The export is blocked in every case", "The label on the report changes to Public"],
+        correct: 0,
+        explanation: "Sensitivity labels persist on exports to Excel, PowerPoint and PDF, and on downloaded .pbix files. Text formats such as .csv cannot carry a label, so the data leaves unprotected. Restrict export in the report or tenant settings if that matters." },
+      { id: 219, skill: "4.2", type: "single",
+        question: "A confidential internal report must be shown inside a SharePoint Online page. Only employees who have permission to the report may see it, and row-level security must still apply. What should you use?",
+        options: ["The Power BI web part, using Embed report > SharePoint Online", "Publish to web", "A screenshot of the report inserted as an image", "A link to the .pbix file in a document library"],
+        correct: 0,
+        explanation: "Embedding in SharePoint Online is a secure embed: viewers sign in, need permission to the report, and are subject to RLS. Publish to web creates a public link that anyone on the internet can open without signing in." },
+      { id: 220, skill: "4.2", type: "dropdown",
+        question: "Select the least permission on a semantic model that each person needs.",
+        blanks: [
+          { label: "Connect to the model with Analyze in Excel and build a PivotTable.", options: ["Read", "Build", "Reshare", "Write"], correct: 1 },
+          { label: "Pass their own access to the model on to a colleague.", options: ["Read", "Build", "Reshare", "Write"], correct: 2 },
+          { label: "Change the model's settings and republish it.", options: ["Read", "Build", "Reshare", "Write"], correct: 3 }
+        ],
+        explanation: "Read lets a person view reports that use the model. Build lets them create new content from it, including Analyze in Excel. Reshare lets them grant their access to others. Write lets them change the model." },
+      { id: 221, skill: "4.2", type: "dropdown",
+        question: "Select the least-privileged workspace role that meets each requirement.",
+        blanks: [
+          { label: "Publish reports and schedule refresh, but not add users or update the app.", options: ["Admin", "Member", "Contributor", "Viewer"], correct: 2 },
+          { label: "Add other users to the workspace and update the app, but not delete the workspace.", options: ["Admin", "Member", "Contributor", "Viewer"], correct: 1 },
+          { label: "Open and interact with reports, with row-level security enforced.", options: ["Admin", "Member", "Contributor", "Viewer"], correct: 3 }
+        ],
+        explanation: "Contributor creates and edits content. Member adds people and manages the app. Viewer is read-only and is the only workspace role that RLS restricts. Admin is needed only to delete the workspace or change other admins." },
+      { id: 222, skill: "4.2", type: "single",
+        question: "You need to share one report with three named managers by sending a link. If the link is forwarded to anyone else, it must not work. Which link type should you choose in the Share dialog?",
+        options: ["Specific people", "People in your organization", "People with existing access", "Publish to web"],
+        correct: 0,
+        explanation: "A 'Specific people' link works only for the people you name. 'People in your organization' works for anyone in the tenant who gets hold of the link. 'People with existing access' grants nothing new." },
+      { id: 223, skill: "4.2", type: "single",
+        question: "A new report is created from a semantic model that carries the sensitivity label Highly Confidential. The report author does not choose a label. Which label does the new report get?",
+        options: ["Highly Confidential, inherited from the semantic model", "No label", "Public", "The tenant's lowest label, until an admin reviews the report"],
+        correct: 0,
+        explanation: "When new content is created from a labeled semantic model, it inherits that label. Admins can also turn on downstream inheritance so that a label change on a model flows to the reports already built on it." },
+
+      // ── Yes/No series: model size ──
+      { id: 224, skill: "2.3", type: "single", ctx: "S3",
+        question: "Solution: In Model view, you hide the columns that no report uses. Does this meet the goal?",
+        options: ["Yes", "No"],
+        correct: 1,
+        explanation: "No. A hidden column is still loaded and stored. Hiding changes only what report authors see in the field list." },
+      { id: 225, skill: "2.3", type: "single", ctx: "S3",
+        question: "Solution: In Power Query Editor, you remove the columns that no report uses. Does this meet the goal?",
+        options: ["Yes", "No"],
+        correct: 0,
+        explanation: "Yes. A column removed in Power Query is never loaded, so the model stores less data. This is usually the largest single saving." },
+      { id: 226, skill: "2.3", type: "single", ctx: "S3",
+        question: "Solution: You create your own date table, mark it as a date table, and turn off Auto date/time. Does this meet the goal?",
+        options: ["Yes", "No"],
+        correct: 0,
+        explanation: "Yes. Auto date/time builds a hidden date table for each of the nine date columns. Turning it off removes all of them. More than one solution in a series can meet the goal." },
+
+      // ── Yes/No series: ignoring a slicer ──
+      { id: 227, skill: "2.2", type: "single", ctx: "S4",
+        question: "Solution: You use CALCULATE([Total Sales], ALL('Product')). Does this meet the goal?",
+        options: ["Yes", "No"],
+        correct: 0,
+        explanation: "Yes. ALL('Product') removes every filter on the Product table, including the Category slicer. Filters on other tables, such as the Year slicer on the Date table, still apply." },
+      { id: 228, skill: "2.2", type: "single", ctx: "S4",
+        question: "Solution: You use CALCULATE([Total Sales], REMOVEFILTERS('Product')). Does this meet the goal?",
+        options: ["Yes", "No"],
+        correct: 0,
+        explanation: "Yes. As a CALCULATE filter argument, REMOVEFILTERS does the same job as ALL: it clears the filters on the Product table and leaves the Date filters alone." },
+      { id: 229, skill: "2.2", type: "single", ctx: "S4",
+        question: "Solution: You use CALCULATE([Total Sales], ALLSELECTED('Product')). Does this meet the goal?",
+        options: ["Yes", "No"],
+        correct: 1,
+        explanation: "No. ALLSELECTED removes only the filters that come from inside the visual and keeps the selections made in slicers, so the Category slicer would still limit the result." },
+
+      // ── Case study: Harbourline Freight ──
+      { id: 230, skill: "1.3", type: "order", ctx: "C2",
+        question: "You need to configure the Shipments table so that the refresh requirements are met. Which four actions should you perform in sequence?",
+        steps: ["Create Date/Time parameters named RangeStart and RangeEnd", "Filter the ShipDate column of the Shipments query by using the two parameters", "Define an incremental refresh policy on the Shipments table: archive five years, refresh the last 30 days", "Publish the model to the Power BI service and refresh it"],
+        extra: ["Change the storage mode of Shipments to Dual", "Clear Enable load for the Shipments query"],
+        explanation: "The parameters must exist before the filter can use them, and the filter must be in place before Desktop lets you define the policy. The service then creates the partitions on the first refresh and reloads only the last 30 days each night." },
+      { id: 231, skill: "4.1", type: "single", ctx: "C2",
+        question: "You need to make scheduled refresh work for the semantic model. What should you do?",
+        options: ["Install an on-premises data gateway in standard mode on a server in the data center and add the SQL Server database as a data source", "Install a gateway in personal mode on the laptop of each of the four team members", "Configure data source credentials only; no gateway is needed", "Set the Shipments table to Direct Lake"],
+        correct: 0,
+        explanation: "The SQL Server is in the company data center, so the service needs a gateway to reach it. Four people maintain the model, which rules out personal mode. The SharePoint Online workbook is a cloud source and needs only credentials." },
+      { id: 232, skill: "4.2", type: "dropdown", ctx: "C2",
+        question: "You need to design row-level security for the depot managers. Complete the design.",
+        blanks: [
+          { label: "Table that holds the role's DAX filter", options: ["DepotAccess", "Shipments", "Customers"], correct: 0 },
+          { label: "Filter expression", options: ["[UserEmail] = USERPRINCIPALNAME()", "[UserEmail] = \"manager@harbourline.com\"", "[DepotID] = SELECTEDVALUE(Depots[DepotID])"], correct: 0 },
+          { label: "Relationship between DepotAccess and Depots", options: ["Filters in both directions, with 'Apply security filter in both directions' selected", "Inactive", "Single direction, from Depots to DepotAccess"], correct: 0 }
+        ],
+        explanation: "One dynamic role filters DepotAccess to the signed-in user's rows. DepotAccess is on the many side of its relationship to Depots, so the filter reaches Depots, and from there Shipments, only if the relationship filters in both directions and the security filter is applied in both directions. A new or replaced manager is then just a data change." },
+      { id: 233, skill: "4.1", type: "single", ctx: "C2",
+        question: "You need to meet the notification requirement for the executives. What should you do?",
+        options: ["Pin the On-Time % card to a dashboard, and have each executive set a data alert on the tile for below 90", "Create a daily email subscription to the report page for the executives", "Apply conditional formatting that turns the card red below 90", "Add a constant line at 90 to a line chart"],
+        correct: 0,
+        explanation: "Only a data alert sends a notification when a threshold is crossed. Alerts are set on dashboard tiles that are cards, KPIs or gauges, and each alert belongs to the person who sets it. A subscription sends an email every day whatever the value is." },
+      { id: 234, skill: "3.1", type: "single", ctx: "C2",
+        question: "You need to produce the shipment statements for the finance auditors. What should you create?",
+        options: ["A paginated report with a customer parameter", "A Power BI report page with a table visual and a Customer slicer", "A dashboard with one tile per customer", "A report page tooltip"],
+        correct: 0,
+        explanation: "The statements run to many pages, must print exactly as designed with a header on every page and must export to PDF. That is what paginated reports are for. A table visual scrolls and is not built for printing every row." },
+      { id: 235, skill: "3.2", type: "single", ctx: "C2",
+        question: "You need to meet the analysts' requirement for the trend charts with the least maintenance effort. What should you create?",
+        options: ["A field parameter that contains the Revenue, Cost and Margin measures, shown as a slicer", "Three copies of each chart, switched with bookmarks and buttons", "A numeric range parameter with the values 1 to 3", "Three report pages, one per measure"],
+        correct: 0,
+        explanation: "A field parameter lets readers choose which measure a visual shows from a slicer. One chart serves all three measures, and adding a fourth later is a one-line change. Bookmarked copies must be kept in step by hand." },
+      { id: 236, skill: "2.2", type: "dropdown", ctx: "C2",
+        question: "You need to create the On-Time % measure. Shipments[OnTime] is TRUE when a shipment was delivered on time. Complete the DAX.",
+        code: `On-Time % =
+[ A ](
+    [ B ]( COUNTROWS( Shipments ), Shipments[OnTime] = TRUE() ),
+    COUNTROWS( Shipments )
+)`,
+        blanks: [
+          { label: "A", options: ["DIVIDE", "SUMX", "RELATED", "TOTALYTD"], correct: 0 },
+          { label: "B", options: ["CALCULATE", "FILTER", "ALL", "VALUES"], correct: 0 }
+        ],
+        explanation: "CALCULATE counts only the on-time rows, COUNTROWS on its own counts all shipments in the current context, and DIVIDE returns blank instead of an error for a depot with no shipments." },
+      { id: 237, skill: "4.2", type: "single", ctx: "C2",
+        question: "You need to give the two publishers the access they require. What should you do?",
+        options: ["Assign them the Contributor role, and turn on the workspace setting that allows contributors to update the app", "Assign them the Member role", "Assign them the Admin role", "Assign them the Viewer role and grant Build permission on the semantic model"],
+        correct: 0,
+        explanation: "Contributors can publish and edit content but cannot manage workspace access. A workspace setting lets Contributors update the app as well. Member would also let them add users, which the requirements forbid." }
     ];
 
     // ── Final review: comparison tables for the last read before the exam ──
+    // group clusters the tables in the jump list; the last column is the one hidden in self-test mode.
     const REVIEW = [
-      { title: "Storage modes & file types", cols: ["Option", "Where the data lives", "Choose it when"], rows: [
+      { id: "phrases", group: "Start here", title: "Trigger phrases: what the wording is asking for", intro: "Exam questions signal the answer with a few stock phrases. Learn to spot them before you read the options.", cols: ["When the question says", "Think"], rows: [
+        ["Minimize development effort, and a shared model already exists", "Connect to the published semantic model; do not rebuild it"],
+        ["Near real-time, or the data must not be copied", "DirectQuery"],
+        ["Delta tables in a Fabric lakehouse, Import-like speed, no data copy", "Direct Lake"],
+        ["Dimension shared by Import and DirectQuery fact tables", "Dual storage mode"],
+        ["Reduce the model size", "Remove columns and rows in Power Query, turn off Auto date/time, lower cardinality, reduce granularity"],
+        ["New columns or files must be picked up automatically", "Unpivot other columns; Folder or SharePoint folder connector"],
+        ["Keep every row", "Replace Errors or Replace Values, never Remove Errors or Remove Empty"],
+        ["Must be usable in a slicer, axis or legend", "A column (calculated column or Power Query column), not a measure"],
+        ["Same calculation for many measures", "Calculation group with SELECTEDMEASURE()"],
+        ["Balance, stock level, headcount at the end of a period", "Semi-additive: LASTDATE, LASTNONBLANK or CLOSINGBALANCEMONTH"],
+        ["Fiscal year ends on a date other than December 31", "Year-end argument of TOTALYTD or DATESYTD"],
+        ["Two date columns, one analyzed occasionally", "Inactive relationship with USERELATIONSHIP"],
+        ["Two date columns used together in one visual", "A separate date table for each role"],
+        ["Printable, pixel-perfect, every row, multi-page PDF", "Paginated report"],
+        ["Notify when a value crosses a threshold", "Data alert on a dashboard card, KPI or gauge"],
+        ["Email on a schedule", "Subscription"],
+        ["Many read-only consumers, curated content", "Workspace app with audiences"],
+        ["Build their own reports without workspace access", "Build permission on the semantic model"],
+        ["Must not need a change when people change", "Dynamic RLS with USERPRINCIPALNAME() and a mapping table"],
+        ["Must not even see that the column exists", "Object-level security"],
+        ["Least privilege", "The lowest workspace role or permission that still does the job"],
+        ["Source is on-premises or in a private network", "On-premises data gateway, standard mode"],
+        ["Which factors influence an outcome", "Key influencers"],
+        ["Explore a measure in any order", "Decomposition tree"]
+      ] },
+      { id: "pairs", group: "Start here", title: "Pairs that are easy to confuse", intro: "Most wrong answers on the exam are the other half of one of these pairs.", cols: ["Pair", "The difference"], rows: [
+        ["Distinct vs unique", "Distinct counts different values. Unique counts values that appear exactly once."],
+        ["Remove Errors vs Replace Errors", "Remove deletes the row. Replace keeps the row and swaps the cell."],
+        ["Null vs error", "A null is an empty cell (Replace Values). An error is a failed conversion or step (Replace Errors)."],
+        ["Merge vs Append", "Merge adds columns by matching a key. Append adds rows by matching column names."],
+        ["Reference vs Duplicate", "A reference follows the original query. A duplicate is an independent copy of its steps."],
+        ["Enable load vs Include in report refresh", "Enable load off: the query is not a table in the model. Include in refresh off: the table stays but is skipped on refresh."],
+        ["Pivot vs Unpivot vs Transpose", "Pivot: rows to columns. Unpivot: columns to rows. Transpose: swap rows and columns."],
+        ["Calculated column vs measure", "Column: stored, computed at refresh, row context, usable on slicers. Measure: computed at query time in filter context."],
+        ["SUM vs SUMX", "SUM adds one column. SUMX evaluates an expression for each row and adds the results."],
+        ["ALL vs ALLSELECTED vs ALLEXCEPT", "ALL ignores every filter. ALLSELECTED keeps slicer and outside filters. ALLEXCEPT keeps filters on the listed columns only."],
+        ["TOTALYTD vs DATESYTD", "TOTALYTD returns a value. DATESYTD returns dates to use as a CALCULATE filter. Same result."],
+        ["SAMEPERIODLASTYEAR vs DATEADD", "SAMEPERIODLASTYEAR is always one year back. DATEADD shifts by any number of days, months, quarters or years."],
+        ["USERELATIONSHIP vs CROSSFILTER", "USERELATIONSHIP activates an inactive relationship. CROSSFILTER changes the filter direction of an existing one."],
+        ["USERNAME vs USERPRINCIPALNAME", "In Desktop, USERNAME returns DOMAIN\\user. USERPRINCIPALNAME returns the sign-in address everywhere."],
+        ["Drill down vs drillthrough", "Drill down moves through a hierarchy inside one visual. Drillthrough jumps to another page filtered to the selection."],
+        ["Expand vs Go to next level", "Expand keeps the parent level on the axis. Go to next level drops it and aggregates across parents."],
+        ["Filter vs Highlight interaction", "Filter removes unrelated data. Highlight dims it but keeps it visible."],
+        ["Group vs bin vs cluster", "Group: categories you pick. Bin: equal-sized numeric or date ranges. Cluster: similar points found for you."],
+        ["Constant line vs average line", "A constant line is a number you type. Average, median and percentile lines recalculate with filters."],
+        ["Report vs dashboard", "Report: many pages, one semantic model, built in Desktop or the service. Dashboard: one page of tiles, service only, can mix reports."],
+        ["Workspace vs app", "Workspace: where creators collaborate. App: the published, read-only package for consumers."],
+        ["Alert vs subscription", "Alert: fires when a threshold is crossed, dashboard tile only. Subscription: sent on a schedule whatever the value."],
+        ["Promoted vs certified", "Anyone with write permission can promote. Only people authorized by the admin can certify."],
+        ["RLS vs OLS", "RLS restricts rows. OLS hides tables or columns, including their names."],
+        ["Personal vs standard gateway", "Personal: one user, Import refresh only. Standard: shared, supports DirectQuery and live connections."],
+        [".pbix vs .pbit vs .pbids", ".pbix: report, model and data. .pbit: report and model without data. .pbids: connection details only."],
+        ["Publish to web vs secure embed", "Publish to web is public and needs no sign-in. Embedding in SharePoint or Teams keeps sign-in, permissions and RLS."]
+      ] },
+      { id: "numbers", group: "Start here", title: "Numbers and names worth memorizing", cols: ["Fact", "Value"], rows: [
+        ["Rows profiled by default in Power Query", "Top 1,000; switch to the entire data set in the status bar"],
+        ["Incremental refresh parameters", "RangeStart and RangeEnd, case-sensitive, Date/Time"],
+        ["Decimal places stored by Fixed decimal number", "4"],
+        ["Default similarity threshold for fuzzy merge", "0.8"],
+        ["Active relationships between two tables", "One. Others are inactive until USERELATIONSHIP"],
+        ["Scheduled refreshes a day", "8 on shared capacity (Pro); 48 on Premium Per User, Premium or Fabric capacity"],
+        ["Refresh time limit", "2 hours on shared capacity; 5 hours on Premium or Fabric capacity"],
+        ["Semantic model size limit with a Pro license", "1 GB"],
+        ["Consecutive refresh failures before the schedule is disabled", "4"],
+        ["Inactivity before scheduled refresh is paused", "2 months"],
+        ["Tile types that support data alerts", "Card, KPI, gauge"],
+        ["Minimum automatic page refresh interval", "30 minutes on shared capacity; set by the capacity admin on Premium or Fabric"],
+        ["Capacity size that lets free users view content", "Fabric F64 or larger, or a Premium P capacity"],
+        ["Workspace roles, highest to lowest", "Admin, Member, Contributor, Viewer"],
+        ["Semantic model permissions", "Read, Build, Reshare, Write"],
+        ["Privacy levels", "Private, Organizational, Public"],
+        ["Performance Analyzer categories", "DAX query, Visual display, Other"],
+        ["Exam", "100 minutes, 40 to 60 questions, 700 of 1000 to pass"]
+      ] },
+
+      { id: "storage", group: "Prepare", title: "Storage modes and file types", cols: ["Option", "Where the data lives", "Choose it when"], rows: [
         ["Import", "Copied into the model", "Best performance and full features; data can be as old as the last refresh"],
         ["DirectQuery", "Stays in the source", "Near real-time data, very large tables, or data that must not be copied"],
         ["Dual", "Both", "Dimension tables shared by Import and DirectQuery fact tables"],
-        ["Direct Lake", "Delta tables in Fabric OneLake", "Large Fabric data with Import-like speed and no data copy"],
-        ["Live connection", "A published semantic model", "Reusing an existing model with the least effort"],
+        ["Direct Lake", "Delta tables in Fabric OneLake", "Large Fabric data with Import-like speed and no data copy; needs a Fabric capacity"],
+        ["Live connection", "A published semantic model", "Reusing an existing model with the least effort; no local tables"],
+        ["Composite model", "Mix of the above", "Adding your own tables to a shared model, or mixing Import and DirectQuery tables"],
+        ["Dataflow", "Tables prepared in the service", "Reusing the same Power Query logic across several semantic models"],
         [".pbids file", "Connection shortcut only", "Pre-configuring server, database and mode for report authors"],
-        [".pbit file", "Schema, queries & visuals (no data)", "Sharing a reusable report and model template without rows"]
+        [".pbit file", "Schema, queries and visuals, no data", "Sharing a reusable report and model template without rows"]
       ] },
-      { title: "Power Query: which transformation", cols: ["You need to", "Use"], rows: [
+      { id: "profile", group: "Prepare", title: "Profiling and cleaning: which tool", cols: ["You need to", "Use"], rows: [
+        ["See the percentage of valid, error and empty values", "Column quality"],
+        ["See distinct and unique counts", "Column distribution"],
+        ["See min, max, average, standard deviation and a value histogram", "Column profile"],
+        ["Profile more than the first 1,000 rows", "Status bar: Column profiling based on entire data set"],
+        ["Look at the rows that have errors", "Keep Errors"],
+        ["Look at the rows that break a key", "Keep Duplicates"],
+        ["Turn error cells into blanks and keep the rows", "Replace Errors with null"],
+        ["Treat a missing number as zero", "Replace Values: null with 0"],
+        ["Remove stray spaces and fix casing", "Trim, Clean, then a Format option such as Capitalize Each Word"],
+        ["Repeat a group label down an exported report", "Fill Down"],
+        ["Read dates or numbers written in another regional format", "Change Type > Using Locale"],
+        ["Build a column by typing sample results", "Column From Examples"],
+        ["Handle a possible error inside a custom column", "try ... otherwise"],
+        ["Fix 'The column X of the table wasn't found'", "Edit the applied step that still uses the old column name"],
+        ["Fix a Formula.Firewall error", "Set the privacy levels of the data sources"]
+      ] },
+      { id: "transform", group: "Prepare", title: "Power Query: which transformation", cols: ["You need to", "Use"], rows: [
         ["Turn month columns into rows", "Unpivot (prefer Unpivot other columns)"],
         ["Turn attribute rows into columns", "Pivot column"],
         ["Swap rows and columns", "Transpose"],
         ["Add columns from another table by key", "Merge"],
-        ["Stack tables with the same columns", "Append"],
-        ["Find rows with no match", "Merge with Left Anti"],
+        ["Stack tables with the same columns", "Append (columns are matched by name)"],
+        ["Find rows with no match", "Merge with Left Anti or Right Anti"],
+        ["Match names that are spelled slightly differently", "Merge with fuzzy matching"],
+        ["Count or sum the matching rows without multiplying rows", "Merge, then Aggregate instead of Expand"],
+        ["Turn 'a;b;c' in one cell into three rows", "Split Column by Delimiter > Advanced > Rows"],
+        ["Combine every file in a folder, including future ones", "Folder or SharePoint folder connector, then Combine Files"],
+        ["Skip title lines above the header row", "Remove Top Rows, then Use First Row as Headers"],
+        ["Build a dimension from a flat table", "Reference, keep the attribute columns, Remove Duplicates on the key"],
+        ["Relate tables on two columns", "Create one combined key column in both tables"],
         ["Reuse cleaned data in a second query and stay in sync", "Reference"],
         ["Make an independent copy of a query", "Duplicate"],
         ["Keep a helper query out of the model", "Clear Enable load"],
+        ["Skip a static table on refresh", "Clear Include in report refresh"],
         ["Summarize before loading", "Group By"],
-        ["Confirm transformations push SQL to the source (query folding)", "Right-click step > View Native Query (avoid Index columns before filters)"],
-        ["Partition refresh for a large table", "Incremental refresh with Date/Time parameters RangeStart and RangeEnd"]
+        ["Confirm steps are pushed to the source (query folding)", "Right-click the step > View Native Query; keep filters above steps that do not fold"],
+        ["Refresh only recent data in a large table", "Incremental refresh with Date/Time parameters RangeStart and RangeEnd"]
       ] },
-      { title: "DAX you should recognize on sight", cols: ["Need", "Function"], rows: [
+      { id: "joins", group: "Prepare", title: "Join kinds in a merge", cols: ["Join kind", "Rows returned"], rows: [
+        ["Left Outer", "All rows of the first table, with matches from the second"],
+        ["Right Outer", "All rows of the second table, with matches from the first"],
+        ["Full Outer", "All rows of both tables"],
+        ["Inner", "Only rows that match in both tables"],
+        ["Left Anti", "Rows of the first table that have no match"],
+        ["Right Anti", "Rows of the second table that have no match"]
+      ] },
+      { id: "types", group: "Prepare", title: "Data types: the ones questions turn on", cols: ["Data", "Type", "Why"], rows: [
+        ["Postal codes, account codes, phone numbers", "Text", "Keeps leading zeros; they are labels, not quantities"],
+        ["Money", "Fixed decimal number", "Exactly four decimal places, no floating-point drift"],
+        ["Keys and counts", "Whole number", "Compresses best and joins fastest"],
+        ["Dates with no time needed", "Date", "Far lower cardinality than Date/Time"],
+        ["Timestamps reports filter by date and hour", "Split into Date and Hour columns", "Two low-cardinality columns instead of one very high one"],
+        ["RangeStart and RangeEnd", "Date/Time", "Required by incremental refresh"]
+      ] },
+
+      { id: "model", group: "Model", title: "Modeling decisions", cols: ["Situation", "Do this"], rows: [
+        ["Dimension to fact", "One-to-many, single direction, dimension filters fact"],
+        ["Many-to-many through a bridge table", "Set the one relationship that needs it to Both"],
+        ["Two fact tables that share a subject", "Relate both to a shared dimension, never to each other"],
+        ["Product, Subcategory and Category in separate tables", "Merge them into one Product dimension (flatten the snowflake)"],
+        ["Power BI offers only many-to-many", "The key on the one side has duplicates or blanks; fix the data"],
+        ["Second date column, used in a few measures", "Inactive relationship plus USERELATIONSHIP"],
+        ["Second date column, used on axes and slicers", "A second date table (calculated table or a second query)"],
+        ["Time intelligence returns wrong results", "Use a full, gap-free date table and Mark as date table"],
+        ["Months sort alphabetically", "Sort by column: MonthName by MonthNumber"],
+        ["Year or ID columns are summed", "Summarization: Don't summarize"],
+        ["Map puts cities in the wrong place", "Set the Data category of each geography column"],
+        ["Authors drill the same levels every time", "Create a hierarchy"],
+        ["Faster DirectQuery joins when every row has a match", "Assume referential integrity"],
+        ["Scenario slider", "Numeric range (what-if) parameter"],
+        ["Reader chooses the axis or the measure", "Field parameter"]
+      ] },
+      { id: "calc", group: "Model", title: "Column, measure, calculated table or visual calculation", cols: ["Type", "Computed", "Stored in the model", "Use it for"], rows: [
+        ["Power Query custom column", "At refresh, before load", "Yes, best compression", "Row-level values that need no DAX; the default choice for a new column"],
+        ["Calculated column", "At refresh, after load, row by row", "Yes", "Values for slicers, axes and legends that need DAX or other tables"],
+        ["Measure", "At query time, per cell", "No", "Aggregations and ratios that must react to filters"],
+        ["Calculated table", "At refresh", "Yes", "Date tables, role-playing copies, small summary tables"],
+        ["Visual calculation", "At query time, on the visual", "No, lives on the visual", "Running totals and comparisons across what the visual shows"],
+        ["Quick measure", "Same as a measure", "No", "Common patterns generated for you: rolling average, year-over-year"]
+      ] },
+      { id: "context", group: "Model", title: "Evaluation context in six lines", cols: ["Idea", "What it means"], rows: [
+        ["Filter context", "The filters in effect for a cell: slicers, rows, columns, page and report filters, cross-filtering."],
+        ["Row context", "The current row, in a calculated column or inside an iterator such as SUMX. It does not filter other tables by itself."],
+        ["Totals", "A total is the measure evaluated with fewer filters. It is not the sum of the rows above it."],
+        ["CALCULATE", "Evaluates an expression in a changed filter context. A filter on a column replaces the existing filter on that column."],
+        ["Context transition", "CALCULATE, or a measure reference, turns the current row into a filter. This is why a measure works per row inside SUMX."],
+        ["Iterators", "SUMX, AVERAGEX and RANKX loop over a table. What you pass as the table decides what gets compared."]
+      ] },
+      { id: "dax", group: "Model", title: "DAX you should recognize on sight", cols: ["Need", "Function"], rows: [
         ["Change the filter context", "CALCULATE"],
         ["Ignore filters on a table or column", "ALL, REMOVEFILTERS"],
         ["Keep slicer filters, ignore the visual's own rows", "ALLSELECTED"],
+        ["Ignore all filters on a table except some columns", "ALLEXCEPT"],
+        ["Add a filter without replacing the existing one", "KEEPFILTERS"],
         ["Row-by-row calculation, then total", "SUMX, AVERAGEX"],
-        ["Safe division", "DIVIDE"],
+        ["Count rows of a table", "COUNTROWS"],
         ["Count different values", "DISTINCTCOUNT"],
-        ["Same period last year", "SAMEPERIODLASTYEAR, DATEADD"],
+        ["Typical value that ignores outliers", "MEDIAN"],
+        ["Safe division", "DIVIDE"],
+        ["Rank items", "RANKX over ALL or ALLSELECTED of the column"],
+        ["The one selected value, or a default", "SELECTEDVALUE"],
+        ["Banding with several conditions", "SWITCH(TRUE(), ...)"],
+        ["Compute once, reuse, and read more easily", "VAR ... RETURN"],
+        ["Same period last year", "SAMEPERIODLASTYEAR, or DATEADD with -1, YEAR"],
         ["Year to date (optional fiscal year end)", "TOTALYTD, DATESYTD"],
         ["Rolling window", "DATESINPERIOD"],
+        ["Running total from the start", "CALCULATE with FILTER(ALL('Date'[Date]), 'Date'[Date] <= MAX('Date'[Date]))"],
         ["Balance at end of period (semi-additive)", "LASTDATE, LASTNONBLANK, CLOSINGBALANCEMONTH"],
         ["Use an inactive relationship", "USERELATIONSHIP"],
         ["Value from the one side into the many side", "RELATED"],
+        ["Rows on the many side for the current row", "RELATEDTABLE"],
+        ["Build a date table", "CALENDARAUTO, CALENDAR"],
         ["Signed-in user for RLS", "USERPRINCIPALNAME"],
-        ["Apply one calculation to any measure", "Calculation group with SELECTEDMEASURE"]
+        ["Apply one calculation to any measure", "Calculation group with SELECTEDMEASURE"],
+        ["Running total or previous row on a visual", "Visual calculations: RUNNINGSUM, MOVINGAVERAGE, PREVIOUS"]
       ] },
-      { title: "Report features: what solves what", cols: ["Requirement", "Feature"], rows: [
+      { id: "perf", group: "Model", title: "Performance: symptom and fix", cols: ["Symptom", "Fix"], rows: [
+        ["Performance Analyzer: high DAX query", "Tune the measure (variables, simpler filters) or the model"],
+        ["Performance Analyzer: high Visual display", "Simplify the visual: fewer data points, fewer fields"],
+        ["Performance Analyzer: high Other", "Fewer visuals on the page"],
+        ["Need to test a measure in isolation", "Copy the query from Performance Analyzer into DAX query view"],
+        ["Model too large", "Remove unused columns and rows in Power Query"],
+        ["One column dominates the size", "Lower its cardinality: split date and time, round, or remove it"],
+        ["Many hidden date tables", "Turn off Auto date/time and use one marked date table"],
+        ["Far more detail than reports need", "Group to the reporting grain before loading"],
+        ["Huge DirectQuery fact, mostly summary visuals", "Import aggregation table with Manage aggregations"],
+        ["DirectQuery report sends too many queries", "Query reduction: Apply buttons on slicers and filters"],
+        ["Slow DirectQuery joins", "Assume referential integrity; Dual mode for shared dimensions"],
+        ["Refresh loads far too many rows", "Keep query folding: filter early, check View Native Query"]
+      ] },
+
+      { id: "visuals", group: "Visualize", title: "Which visual", cols: ["The question asks for", "Visual"], rows: [
+        ["Compare categories", "Bar or column chart"],
+        ["Trend over time", "Line or area chart"],
+        ["Two measures with different scales", "Line and clustered column chart with a secondary axis"],
+        ["Part of a whole", "Stacked bar, 100% stacked, treemap, donut"],
+        ["Relationship between two numbers", "Scatter chart"],
+        ["Steps from a starting total to an ending total", "Waterfall chart"],
+        ["Stages of a process with drop-off", "Funnel chart"],
+        ["Rank changes over time", "Ribbon chart"],
+        ["One number", "Card"],
+        ["Value against a target", "Gauge"],
+        ["Value, target and trend together", "KPI"],
+        ["Rows and columns with subtotals and expand or collapse", "Matrix"],
+        ["A flat list of detail rows", "Table"],
+        ["The same chart repeated per category", "Small multiples"],
+        ["Natural language question", "Q&A visual"],
+        ["Text summary of the page", "Narrative visual with Copilot"],
+        ["Printable, every row, many pages", "Paginated report"]
+      ] },
+      { id: "report", group: "Visualize", title: "Report features: what solves what", cols: ["Requirement", "Feature"], rows: [
         ["Show or hide visuals with buttons", "Bookmarks with the Selection pane"],
         ["Swap a visual's axis or measure with a slicer", "Field parameter"],
-        ["Simulate a numeric slider (e.g. discount %) in a measure", "Numeric range (what-if) parameter"],
+        ["Simulate a numeric slider (for example discount %) in a measure", "Numeric range (what-if) parameter"],
         ["Stop a slicer affecting one visual", "Edit interactions: None"],
         ["One slicer across some pages", "Sync slicers"],
-        ["Right-click to a detail page", "Drillthrough"],
+        ["Same filter on every page", "Filters on all pages"],
+        ["Only the top 10 items, updated with filters", "Top N visual-level filter"],
+        ["Always the last 30 days", "Relative date filter or slicer"],
+        ["Right-click to a detail page", "Drillthrough (Keep all filters to carry the full context)"],
+        ["Drillthrough to a page in another report", "Cross-report drillthrough"],
+        ["A visible button that drills through", "Button with the Drill through action"],
         ["Rich hover content", "Report page tooltip"],
+        ["Navigation that updates itself", "Page navigator or bookmark navigator"],
+        ["One object hides another", "Selection pane layer order"],
+        ["Color returned by a measure", "Conditional formatting: Field value"],
+        ["Red, amber, green symbols", "Conditional formatting: Icons"],
+        ["Corporate colors and fonts everywhere", "JSON theme"],
         ["Phone-friendly layout", "Mobile layout view"],
         ["Readers adjust visuals themselves", "Personalize visuals"],
-        ["Pixel-perfect printing, every row", "Paginated report"],
-        ["Why did this value change?", "Analyze: Explain the increase or decrease"],
-        ["What drives this outcome?", "Key influencers"],
-        ["Explore a measure down any path", "Decomposition tree"],
-        ["Forecast, anomalies, reference lines, error bars", "Analytics pane on a line chart"],
-        ["Age bands or price ranges", "Binning"],
-        ["Similar points on a scatter chart", "Clustering"]
+        ["Control what readers can export", "Export data options in the report settings"],
+        ["Visuals that update without a click", "Automatic page refresh on a DirectQuery source"],
+        ["Screen reader and keyboard support", "Alt text, tab order, contrast, titles"]
       ] },
-      { title: "Workspace roles", cols: ["Role", "Can do", "Cannot do"], rows: [
+      { id: "bookmarks", group: "Visualize", title: "Bookmark options", cols: ["Option", "What it stores", "Clear it when"], rows: [
+        ["Data", "Filters, slicer selections, sort order, drill state", "The bookmark should only show or hide things"],
+        ["Display", "Visibility and spotlight of visuals", "The bookmark should only restore filters"],
+        ["Current page", "Which page to move to", "The bookmark should work from whatever page the user is on"],
+        ["All visuals", "The state of every visual on the page", ""],
+        ["Selected visuals", "The state of the selected visuals only", "Use it to leave every other visual as the user left it"]
+      ] },
+      { id: "analytics", group: "Visualize", title: "Finding patterns: which feature and where", cols: ["Requirement", "Feature", "Needs"], rows: [
+        ["Why did this value change?", "Analyze: Explain the increase or decrease", "Import model; not DirectQuery or live connection"],
+        ["Where is this distribution different?", "Analyze: Find where this distribution is different", "Import model"],
+        ["What drives this outcome?", "Key influencers", "A metric to analyze and candidate fields"],
+        ["Which combinations form high-rate groups?", "Key influencers: Top segments", ""],
+        ["Explore a measure down any path", "Decomposition tree, with AI splits", ""],
+        ["Forecast", "Analytics pane", "Line chart with a continuous date axis"],
+        ["Unexpected highs and lows", "Find anomalies, with a sensitivity setting", "Line chart with a continuous date axis"],
+        ["Average, median, min, max, percentile, constant line", "Analytics pane reference lines", "Cartesian charts"],
+        ["Range of uncertainty around points", "Error bars", "Upper and lower bound fields, or a percentage"],
+        ["Direction of a series", "Trend line", "Continuous axis"],
+        ["Age bands or price ranges", "Binning", "Numeric or date column"],
+        ["Combine chosen categories", "Grouping", "Any column"],
+        ["Similar points on a scatter chart", "Automatically find clusters", "Scatter chart"],
+        ["Plain-language overview of a model", "Copilot: summarize the semantic model", "Fabric or Premium capacity with Copilot enabled"]
+      ] },
+
+      { id: "roles", group: "Manage", title: "Workspace roles", cols: ["Role", "Can do", "Cannot do"], rows: [
         ["Admin", "Everything, including deleting the workspace and managing other admins", ""],
         ["Member", "Add users, publish and update the app, share items, edit all content", "Delete the workspace, change admins"],
-        ["Contributor", "Create, edit and delete content, schedule refresh", "Manage access, update the app (by default)"],
+        ["Contributor", "Create, edit and delete content, schedule refresh", "Manage access; update the app unless the workspace setting allows it"],
         ["Viewer", "View and interact with content", "Edit anything. RLS applies to this role"]
       ] },
-      { title: "Service: what solves what", cols: ["Requirement", "Feature"], rows: [
-        ["Distribute read-only content to many people", "App (with audiences)"],
-        ["Notify when a number crosses a threshold", "Data alert on a dashboard card, KPI or gauge"],
-        ["Send a snapshot on a schedule", "Subscription"],
+      { id: "licenses", group: "Manage", title: "Licenses and capacity", cols: ["License or capacity", "What it allows", "The catch"], rows: [
+        ["Fabric (Free)", "Create content in My workspace", "Can view shared content only when it is on an F64 or larger, or Premium, capacity"],
+        ["Power BI Pro", "Publish to workspaces, share, collaborate, consume shared content", "Everyone who views content on shared capacity also needs Pro"],
+        ["Premium Per User", "Premium features for one person: 48 refreshes a day, larger models", "Only other PPU users can view the content"],
+        ["Fabric capacity below F64", "Fabric features such as Direct Lake and Copilot", "Viewers still need Pro"],
+        ["Fabric F64 or larger, or Premium P", "Free users can view content; all Fabric features", "Authors still need Pro to publish"]
+      ] },
+      { id: "gateway", group: "Manage", title: "Do you need a gateway?", cols: ["Source", "Gateway", "Notes"], rows: [
+        ["Azure SQL Database, SharePoint Online, other cloud services", "No", "Set credentials in the semantic model settings"],
+        ["SQL Server, files or folders inside the company network", "Yes, standard mode", "Shared by many users; supports Import, DirectQuery and live connection"],
+        ["A file on your own computer, refreshed only for you", "Personal mode is enough", "Import only; cannot be shared; no DirectQuery"],
+        ["One query that merges on-premises and cloud data", "Yes, for both sources", "Allow the cloud source to refresh through the gateway"],
+        ["Excel file in OneDrive or SharePoint, connected by its URL", "No", "Connected by a C: drive path, it counts as local and needs a gateway"],
+        ["Direct Lake on a Fabric lakehouse", "No", ""]
+      ] },
+      { id: "share", group: "Manage", title: "Choosing a distribution method", cols: ["Audience and need", "Method"], rows: [
+        ["Colleagues who build and edit together", "Workspace roles"],
+        ["Many read-only consumers, different content per group", "App with audiences"],
+        ["One report to a few people", "Share the report: link or direct access, reshare off if needed"],
+        ["Link that works only for named people", "Share link: Specific people"],
+        ["Analysts who build their own reports from your model", "Build permission on the semantic model"],
+        ["Report inside Teams or a SharePoint Online page, security kept", "Secure embed, for example the Power BI web part"],
+        ["Public data on a public website, no sign-in", "Publish to web"],
+        ["Key visuals from several reports on one screen", "Dashboard"],
+        ["A whole interactive report page on a dashboard", "Pin live page"],
+        ["Report image by email on a schedule", "Subscription"],
+        ["Free users at scale", "Workspace on an F64 or larger, or Premium, capacity"]
+      ] },
+      { id: "service", group: "Manage", title: "Service: what solves what", cols: ["Requirement", "Feature"], rows: [
+        ["Consumers still see the old report", "Update app"],
+        ["Notify when a number crosses a threshold", "Data alert on a dashboard card, KPI or gauge; alerts are personal"],
+        ["Tile still shows the old visual design", "Pin the visual again"],
         ["Refresh from a private network", "On-premises data gateway, standard mode"],
-        ["Promote content across Dev, Test and Prod", "Deployment pipeline with deployment parameter rules"],
-        ["See upstream sources and downstream report dependencies", "Workspace Lineage view & impact analysis"],
+        ["Scheduled refresh switched itself off", "Four failures in a row: fix credentials or gateway, then re-enable"],
+        ["Refresh fails right after publishing", "Enter data source credentials in the semantic model settings"],
+        ["Promote content across Dev, Test and Prod", "Deployment pipeline with deployment rules"],
+        ["See upstream sources and downstream reports", "Lineage view and impact analysis"],
         ["Mark content as trusted", "Promoted (any writer) or Certified (authorized users)"],
-        ["Let others build reports from a model", "Build permission"],
-        ["Restrict rows per user", "Row-level security: roles in Desktop, members in the service"],
-        ["Hide sensitive column and its metadata from the field list", "Object-level security (OLS) configured via Tabular Editor or TMDL"],
-        ["Classify and protect data on export", "Sensitivity labels from Microsoft Purview"]
+        ["Team collaboration instead of personal content", "Create a workspace; do not use My workspace"]
+      ] },
+      { id: "security", group: "Manage", title: "Security layers: which one", cols: ["Requirement", "Use", "Remember"], rows: [
+        ["Different rows for different users", "Row-level security", "Roles in Desktop, members in the service; applies to Viewers and app users only"],
+        ["One role that adapts to each user", "Dynamic RLS: [Email] = USERPRINCIPALNAME()", "Changes of staff become data changes"],
+        ["Mapping table on the many side must filter a dimension", "Both directions plus 'Apply security filter in both directions'", "Without it the security filter does not flow upward"],
+        ["User in several RLS roles", "Sees the union of the roles", "Roles add access; they never subtract"],
+        ["Assign many users to a role", "Security group", "Microsoft 365 groups are not supported in RLS roles"],
+        ["Check what a role sees", "View as in Desktop; Test as role in the service", ""],
+        ["Hide a column or table completely", "Object-level security", "Set in model roles with Tabular Editor or TMDL"],
+        ["Tidy the field list", "Hide in report view", "Not security"],
+        ["Classify and protect exported files", "Sensitivity label from Microsoft Purview", "Carried to Excel, PowerPoint and PDF, not to .csv; inherited by new reports"],
+        ["Stop readers exporting detail rows", "Export data setting in the report or the tenant", ""],
+        ["Let people build from a model", "Build permission", "No workspace role needed"]
       ] }
     ];
 
@@ -1341,9 +2329,26 @@ Change vs Prior = [Sales] - [ B ]( [Sales] )`,
       ["Single answer", "One correct option. Most of the exam."],
       ["Multiple answer", "The question tells you how many to choose, for example 'Which two actions'."],
       ["Drop-down completion", "Complete a DAX or M expression, or match a setting to each requirement. Each selection is usually worth one point."],
-      ["Sequence", "Pick the right actions from a list and put them in order."],
+      ["Statement table", "Three statements, each marked Yes or No. Judge every statement on its own; all three can be Yes."],
+      ["Exhibit", "A small table, a Performance Analyzer result or a piece of DAX to read before you answer. Work out the result yourself before you look at the options."],
+      ["Sequence", "Pick the right actions from a list and put them in order. The list always contains actions you do not need."],
       ["Yes/No series", "The same scenario repeated with a different proposed solution each time. More than one can be correct, or none. On the real exam you cannot go back to these."],
       ["Case study", "A long business description with requirements, followed by several questions. Read the requirements first, then answer."]
+    ];
+
+    // Readiness self-check: if any of these is shaky, go back to the matching skill in the study guide.
+    const READY = [
+      ["1.1", "Choose between Import, DirectQuery, Dual, Direct Lake and a live connection from a two-line scenario."],
+      ["1.2", "Say what Column quality, Column distribution and Column profile each show, and what distinct and unique mean."],
+      ["1.3", "Pick the transformation or join kind from a description of the data before and after."],
+      ["2.1", "Explain when to use an inactive relationship, a second date table, or a bidirectional filter."],
+      ["2.2", "Predict what CALCULATE returns when its filter is on a column already on the visual."],
+      ["2.2", "Write year-to-date, prior-year and percent-of-total measures without looking them up."],
+      ["2.3", "Name three ways to shrink a model and read a Performance Analyzer result."],
+      ["3.2", "Fix a bookmark that resets slicers, and set up drillthrough and a tooltip page."],
+      ["3.3", "Tell Key influencers, the decomposition tree, Analyze, forecasting and anomaly detection apart."],
+      ["4.1", "Decide whether a gateway is needed, and whether the answer is an app, a share, an alert or a subscription."],
+      ["4.2", "List what each workspace role can do, and explain why RLS does not restrict a Contributor."]
     ];
 
     // ── Helpers ──
@@ -1513,6 +2518,7 @@ Change vs Prior = [Sales] - [ B ]( [Sales] )`,
             </details>
           )}
           <div className="qtext">{q.question}</div>
+          {q.exhibit && <pre className="code" aria-label="Exhibit">{q.exhibit}</pre>}
           {q.code && <pre className="code">{q.code}</pre>}
           {body}
         </div>
@@ -1882,48 +2888,120 @@ Change vs Prior = [Sales] - [ B ]( [Sales] )`,
       );
     }
 
-    function FinalReview() {
+    function FinalReview({ onStudy }) {
+      const [test, setTest] = useState(false);
+      const [shown, setShown] = useState({});
+      const [ticks, setTicks] = useState({});
+      const groups = [];
+      REVIEW.forEach(t => { if (!groups.includes(t.group)) groups.push(t.group); });
+      const jump = (id) => { const el = document.getElementById("rev-" + id); if (el) el.scrollIntoView({ block: "start" }); };
+      const setMode = (on) => { setTest(on); setShown({}); };
+      const total = REVIEW.reduce((n, t) => n + t.rows.length, 0);
+
       return (
         <div className="wrap" style={{ paddingTop: 44 }}>
           <h1 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", maxWidth: "20ch" }}>The night-before sheet</h1>
-          <p className="mute" style={{ marginTop: 10, maxWidth: "64ch" }}>The comparisons the exam returns to most often, in one place. If every row here makes sense to you, you are in good shape.</p>
+          <p className="mute" style={{ marginTop: 10, maxWidth: "64ch" }}>{total} comparisons the exam returns to most often, in {REVIEW.length} tables. Read them once, then switch to self-test and answer each row before you reveal it. If every row makes sense to you, you are in good shape.</p>
 
-          <h2>Question formats you will meet</h2>
-          <div className="card tblwrap"><table><tbody>{FORMATS.map(f => <tr key={f[0]}><td style={{ whiteSpace: "nowrap" }}>{f[0]}</td><td>{f[1]}</td></tr>)}</tbody></table></div>
+          <nav className="jump" aria-label="Review tables">
+            {groups.map(g => (
+              <div key={g}>
+                <b>{g}</b>
+                {REVIEW.filter(t => t.group === g).map(t => <button key={t.id} type="button" onClick={() => jump(t.id)}>{t.title}</button>)}
+              </div>
+            ))}
+            <div>
+              <b>Exam technique</b>
+              <button type="button" onClick={() => jump("formats")}>Question formats</button>
+              <button type="button" onClick={() => jump("reading")}>How to read a question</button>
+              <button type="button" onClick={() => jump("ready")}>Readiness check</button>
+              <button type="button" onClick={() => jump("day")}>On the day</button>
+            </div>
+          </nav>
 
-          {REVIEW.map(t => (
-            <section key={t.title}>
+          <div className="revbar">
+            <div className="seg" role="group" aria-label="Review mode">
+              <button type="button" aria-pressed={!test} onClick={() => setMode(false)}>Read</button>
+              <button type="button" aria-pressed={test} onClick={() => setMode(true)}>Self-test</button>
+            </div>
+            <span className="small mute">{test ? "Answers are hidden. Say the answer, then select Show." : "Self-test hides the answers so you can recall them first."}</span>
+          </div>
+
+          {REVIEW.map((t, ti) => (
+            <section key={t.id} id={"rev-" + t.id} className="revsec">
+              {(ti === 0 || REVIEW[ti - 1].group !== t.group) && <div className="grouphead">{t.group}</div>}
               <h2>{t.title}</h2>
+              {t.intro && <p className="mute">{t.intro}</p>}
               <div className="card tblwrap">
                 <table>
                   <thead><tr>{t.cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
-                  <tbody>{t.rows.map((r, i) => <tr key={i}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody>
+                  <tbody>{t.rows.map((r, i) => {
+                    const key = t.id + ":" + i;
+                    const hide = test && !shown[key];
+                    return (
+                      <tr key={i}>
+                        <td>{r[0]}</td>
+                        {hide
+                          ? <td colSpan={r.length - 1}><button type="button" className="reveal" aria-label={"Show the answer for: " + r[0]} onClick={() => setShown({ ...shown, [key]: true })}>Show</button></td>
+                          : r.slice(1).map((c, k) => <td key={k}>{c}</td>)}
+                      </tr>
+                    );
+                  })}</tbody>
                 </table>
               </div>
             </section>
           ))}
 
-          <h2>How to read an exam question</h2>
-          <div className="card">
-            <ul className="pts" style={{ marginTop: 0 }}>
-              <li><b>Find the constraint.</b> Phrases such as "minimize development effort", "least privilege", "near real-time" and "reduce model size" decide between two answers that would both work.</li>
-              <li><b>Decide where the work happens.</b> Shape and reduce data in Power Query, calculate in DAX, format in the report, secure and distribute in the service.</li>
-              <li><b>Prefer the built-in feature.</b> If a setting does the job, the answer is rarely a custom DAX workaround.</li>
-              <li><b>Rule out answers that only look right.</b> Hiding a column does not shrink a model. A slicer is not security. A subscription is not an alert.</li>
-              <li><b>For yes/no series, judge each solution on its own.</b> Do not assume exactly one of them is a yes.</li>
-            </ul>
-          </div>
+          <div className="grouphead">Exam technique</div>
+          <section id="rev-formats" className="revsec">
+            <h2>Question formats you will meet</h2>
+            <div className="card tblwrap"><table><tbody>{FORMATS.map(f => <tr key={f[0]}><td style={{ whiteSpace: "nowrap" }}>{f[0]}</td><td>{f[1]}</td></tr>)}</tbody></table></div>
+          </section>
 
-          <h2>On the day</h2>
-          <div className="card">
-            <ul className="pts" style={{ marginTop: 0 }}>
-              <li>You have about two minutes a question. If one takes longer, choose your best answer, flag it and move on.</li>
-              <li>Case studies come as a separate section. Read the requirements, then each question, then look up the detail you need.</li>
-              <li>Some sections cannot be reopened once you leave them. The exam tells you before you move on.</li>
-              <li>There is no penalty for a wrong answer. Never leave a question blank.</li>
-              <li>Microsoft Learn is available during the exam, but searching is slow. Use it for a function name you have forgotten, not to learn a topic.</li>
-            </ul>
-          </div>
+          <section id="rev-reading" className="revsec">
+            <h2>How to read an exam question</h2>
+            <div className="card">
+              <ul className="pts" style={{ marginTop: 0 }}>
+                <li><b>Find the constraint.</b> Phrases such as "minimize development effort", "least privilege", "near real-time" and "reduce model size" decide between two answers that would both work.</li>
+                <li><b>Decide where the work happens.</b> Shape and reduce data in Power Query, calculate in DAX, format in the report, secure and distribute in the service.</li>
+                <li><b>Prefer the built-in feature.</b> If a setting does the job, the answer is rarely a custom DAX workaround.</li>
+                <li><b>Rule out answers that only look right.</b> Hiding a column does not shrink a model. A slicer is not security. A subscription is not an alert.</li>
+                <li><b>For DAX questions, name the context first.</b> Ask what filters reach the cell, then what CALCULATE adds or replaces. Work out the number before you read the options.</li>
+                <li><b>For sequences, find the dependency.</b> Ask which step cannot happen until another is done: parameters before the filter, headers before data types, publish before role members.</li>
+                <li><b>For yes/no series and statement tables, judge each item on its own.</b> Do not assume exactly one of them is a yes.</li>
+                <li><b>For case studies, read the requirements before the background.</b> Each question usually turns on one sentence in the requirements.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="rev-ready" className="revsec">
+            <h2>Readiness check</h2>
+            <p className="mute">Tick each line you could explain to a colleague without notes. Anything left unticked is tonight's reading.</p>
+            <div className="card">
+              <ul className="ready">
+                {READY.map((r, i) => (
+                  <li key={i}>
+                    <input type="checkbox" id={"rdy" + i} checked={!!ticks[i]} onChange={() => setTicks({ ...ticks, [i]: !ticks[i] })} />
+                    <label htmlFor={"rdy" + i}>{r[1]}</label>
+                    {!ticks[i] && <button type="button" className="btn alt sm" onClick={() => onStudy(r[0])}>Notes for {r[0]}</button>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section id="rev-day" className="revsec">
+            <h2>On the day</h2>
+            <div className="card">
+              <ul className="pts" style={{ marginTop: 0 }}>
+                <li>You have about two minutes a question. If one takes longer, choose your best answer, flag it and move on.</li>
+                <li>Case studies come as a separate section. Read the requirements, then each question, then look up the detail you need.</li>
+                <li>Some sections cannot be reopened once you leave them. The exam tells you before you move on.</li>
+                <li>There is no penalty for a wrong answer. Never leave a question blank.</li>
+                <li>Microsoft Learn is available during the exam, but searching is slow. Use it for a function name you have forgotten, not to learn a topic.</li>
+              </ul>
+            </div>
+          </section>
         </div>
       );
     }
@@ -1974,7 +3052,7 @@ Change vs Prior = [Sales] - [ B ]( [Sales] )`,
             {view === "guide" && <Guide focus={focus} onPracticeSkill={practiceSkill} />}
             {view === "practice" && <PracticeSetup store={store} onStart={startPractice} />}
             {view === "exam" && <ExamSetup onStart={startExam} />}
-            {view === "review" && <FinalReview />}
+            {view === "review" && <FinalReview onStudy={study} />}
             {view === "run" && <Runner key={run.qs.map(q => q.id).join("-")} qs={run.qs} mode={run.mode} limit={run.limit} onDone={done} onQuit={() => go(run.mode)} onStudy={study} />}
             {view === "results" && <Results run={run} onPractice={startPractice} onHome={() => go("home")} onStudy={study} onExam={() => go("exam")} />}
           </main>
@@ -1990,8 +3068,8 @@ Change vs Prior = [Sales] - [ B ]( [Sales] )`,
       <div>
         <div class="lab-about__label">// About this playbook</div>
         <h2 id="lab-about-h">PL-300 Exam Prep</h2>
-        <p>Practice for the Microsoft Power BI Data Analyst exam: 140 questions in the real exam formats with an explanation behind every answer, timed simulations, a study guide for every skill on the outline, weak-area tracking and a final review sheet.</p>
-        <p>It covers 140 original questions across the four PL-300 domains in single-answer, multiple-answer, drop-down, sequence, yes/no series and case study formats, with study notes on Power Query, data modeling, DAX, report design, workspaces and row-level security. It is written for candidates for the Microsoft Power BI Data Analyst Associate certification who want to practice, find their weak areas and do a last review.</p>
+        <p>Practice for the Microsoft Power BI Data Analyst exam: 237 questions in the real exam formats, including exhibits, statement tables and two case studies, with an explanation behind every answer, timed simulations, a study guide for every skill on the outline, weak-area tracking and a final review sheet.</p>
+        <p>It covers 237 original questions across the four PL-300 domains in single-answer, multiple-answer, drop-down, statement table, exhibit, sequence, yes/no series and case study formats, with study notes on Power Query, data modeling, DAX, report design, workspaces and row-level security. It is written for candidates for the Microsoft Power BI Data Analyst Associate certification who want to practice, find their weak areas and do a last review.</p>
         <p>Every branch states the trade-off that decided it, so the recommendation you end on comes with the reasoning
           attached &mdash; something you can paste into a design note or defend in a review.</p>
         <div class="lab-about__facts">
